@@ -246,6 +246,7 @@ function drawMainMenu() {
   text(IS_TOUCH ? t('menu_hint_touch') : t('menu_hint_keys'), VW / 2, 346, 8, '#e5e7eb');
   drawPlayerStats();
   drawShareButton();
+  drawPrivacyLink();
 }
 
 // ---------- Compartir el juego ----------
@@ -283,16 +284,42 @@ if (shareBtn) {
   // que el toque no llegue al canvas (no debe activar otras opciones del menú)
   for (const ev of ['touchstart', 'mousedown']) shareBtn.addEventListener(ev, e => e.stopPropagation(), { passive: true });
 }
-let shareBtnBox = '';
-function placeShareButton(x, y, w, h) { // coloca el botón HTML justo encima del dibujado
-  if (!shareBtn) return;
+// Coloca un elemento HTML (invisible) justo encima de su botón dibujado en el canvas
+function placeOverlay(el, x, y, w, h, label) {
+  if (!el) return;
   const r = canvas.getBoundingClientRect(), k = r.width / VW;
   const box = `${Math.round(r.left + x * k)},${Math.round(r.top + y * k)},${Math.round(w * k)},${Math.round(h * k)}`;
-  if (box === shareBtnBox) return;
-  shareBtnBox = box;
+  if (box === el.dataset.box) return;
+  el.dataset.box = box;
   const [l, tp, ww, hh] = box.split(',');
-  Object.assign(shareBtn.style, { left: l + 'px', top: tp + 'px', width: ww + 'px', height: hh + 'px' });
-  shareBtn.setAttribute('aria-label', t('share'));
+  Object.assign(el.style, { left: l + 'px', top: tp + 'px', width: ww + 'px', height: hh + 'px' });
+  el.setAttribute('aria-label', label);
+}
+const placeShareButton = (x, y, w, h) => placeOverlay(shareBtn, x, y, w, h, t('share'));
+
+// ---------- Política de privacidad ----------
+// Enlace real (<a target="_blank">): abre la página en el navegador, también desde el móvil.
+const privacyLink = document.getElementById('privacy-link');
+let hoverPrivacy = false;
+if (privacyLink) {
+  privacyLink.addEventListener('click', () => { unlockAudio(); SFX.select(); });
+  privacyLink.addEventListener('mouseenter', () => { hoverPrivacy = true; });
+  privacyLink.addEventListener('mouseleave', () => { hoverPrivacy = false; });
+  for (const ev of ['touchstart', 'mousedown']) privacyLink.addEventListener(ev, e => e.stopPropagation(), { passive: true });
+}
+function drawPrivacyLink() {
+  ctx.font = 'bold 7px "Press Start 2P", monospace';
+  const label = t('privacy'), w = ctx.measureText(label).width + 30, h = 20, x = 14, y = VH - h - 14;
+  pixRect(x - 2, y - 2, w + 4, h + 4, '#1b1b2f');
+  pixRect(x, y, w, h, hoverPrivacy ? '#ff8fb8' : 'rgba(36,38,82,0.85)');
+  // icono: candado
+  const ix = x + 11, iy = y + h / 2;
+  ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.arc(ix, iy - 2, 3, Math.PI, 0); ctx.stroke();
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(ix - 4.5, iy - 2, 9, 7);
+  ctx.fillStyle = '#1b1b2f'; ctx.fillRect(ix - 0.5, iy, 1.5, 3);
+  text(label, x + 21, iy + 1, 7, '#e5e7eb', 'left');
+  placeOverlay(privacyLink, x - 4, y - 4, w + 8, h + 8, t('privacy_full'));
 }
 function drawShareButton() {
   const w = 112, h = 24, x = VW - w - 14, y = VH - h - 12;

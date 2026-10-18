@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simba: el camino a casa — Política de privacidad / Privacy Policy</title>
+<meta name="description" content="Política de privacidad del juego Simba: el camino a casa / Privacy policy for the game Simba: The Way Home.">
+<link rel="canonical" href="https://simba.thesender.net/privacy.html">
+<style>
+  :root { --bg: #f6f8fc; --card: #ffffff; --ink: #1b1b2f; --muted: #555a70; --accent: #d94f86; --line: #e1e5ef; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0d0d1a; --card: #17172b; --ink: #eceef7; --muted: #a8acc4; --accent: #ff8fb8; --line: #2b2b46; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; }
+  nav { display: flex; gap: 12px; justify-content: flex-end; font-size: 14px; }
+  nav a { color: var(--accent); }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 8px 24px 24px; margin-top: 20px; }
+  h1 { font-size: 1.6rem; line-height: 1.25; margin: 16px 0 4px; }
+  h2 { font-size: 1.15rem; margin: 28px 0 6px; }
+  .meta { color: var(--muted); font-size: 14px; margin: 0; }
+  code { font-size: 0.9em; background: var(--line); padding: 1px 5px; border-radius: 4px; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; margin: 8px 0; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 6px; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 600; }
+  @media (max-width: 520px) { section { padding: 4px 14px 18px; } table { font-size: 14px; } }
+</style>
+</head>
+<body>
+<main>
+<nav><a href="/">← Volver al juego / Back to the game</a><span style="flex:1"></span><a href="#es">Español</a><a href="#en">English</a></nav>
+
+<!-- ======================= ESPAÑOL ======================= -->
+<section id="es" lang="es">
+<h1>Política de privacidad — Simba: el camino a casa</h1>
+<p class="meta">Última actualización: 17 de octubre de 2026 · Aplicación Android <code>net.thesender.simba</code> y versión web en simba.thesender.net</p>
+
+<h2>Resumen</h2>
+<p>Simba: el camino a casa es un juego gratuito, <strong>sin anuncios, sin compras y sin cuentas de usuario</strong>. No pedimos ni recogemos tu nombre, email, teléfono, ubicación, contactos, fotos ni ningún otro dato personal. El juego solo envía unas <strong>estadísticas anónimas</strong> para mostrar cuánta gente está jugando.</p>
+
+<h2>Qué datos envía el juego</h2>
+<p>Al abrir el juego se genera en tu dispositivo un <strong>identificador aleatorio</strong> (24 caracteres, sin relación con tu identidad, tu cuenta de Google ni el hardware del dispositivo). Con ese identificador el juego envía:</p>
+<table>
+  <tr><th>Dato</th><th>Para qué</th></tr>
+  <tr><td>Fecha y hora (del servidor) de la primera y la última vez que abriste el juego</td><td>Contar cuántos jugadores distintos hay</td></tr>
+  <tr><td>El nivel más avanzado al que has llegado (por ejemplo, <code>2-3</code>)</td><td>Saber hasta dónde llegan los jugadores</td></tr>
+  <tr><td>Una señal de "jugando ahora" cada 30 segundos mientras el juego está abierto; se borra al salir</td><td>Mostrar en el menú cuántas personas están jugando en este momento</td></tr>
+  <tr><td>La elección que hiciste con el lobo al final del juego, una por partida guardada, asociada a otro identificador aleatorio de esa partida</td><td>Mostrar al terminar el juego qué eligieron los demás jugadores</td></tr>
+</table>
+<p>El juego también descarga los totales (jugadores en línea, jugadores totales y número de cada elección) para mostrarlos. Si no hay conexión, el juego funciona igual y simplemente no muestra esos números.</p>
+
+<h2>Dónde se guardan</h2>
+<p>Estas estadísticas se guardan en <strong>Firebase Realtime Database</strong>, un servicio de Google que actúa como proveedor de almacenamiento. Las conexiones se hacen cifradas (HTTPS). Como cualquier servidor web, Google puede procesar técnicamente la dirección IP de la conexión para entregar el servicio; el juego <strong>no</strong> guarda tu dirección IP ni la asocia con las estadísticas. Más información: <a href="https://firebase.google.com/support/privacy">firebase.google.com/support/privacy</a>.</p>
+<p>No vendemos ni compartimos estos datos con terceros, no se usan para publicidad y no se cruzan con otras fuentes.</p>
+
+<h2>Datos que se quedan en tu dispositivo</h2>
+<p>Tus partidas guardadas (progreso, estrellas, vidas, pescados) y tus ajustes (brillo, volumen, idioma) se guardan <strong>solo en tu dispositivo</strong> y nunca se envían a ningún servidor. Se borran al desinstalar la app o borrar sus datos.</p>
+
+<h2>Permisos de Android</h2>
+<ul>
+  <li><strong>Internet</strong>: solo para las estadísticas anónimas descritas arriba.</li>
+  <li><strong>Vibración</strong>: para la respuesta háptica del juego.</li>
+</ul>
+
+<h2>Conservación y eliminación</h2>
+<p>La señal de "jugando ahora" se elimina al cerrar el juego (o como mucho unos minutos después). El registro anónimo de jugador y las elecciones se conservan mientras el juego esté disponible, para mantener los totales. Como no están vinculados a tu identidad, no podemos saber cuál es el tuyo; si desinstalas la app o borras sus datos, se genera un identificador nuevo y el anterior deja de usarse. Si aun así quieres hacer una consulta o solicitud, escríbenos (ver abajo).</p>
+
+<h2>Niños</h2>
+<p>El juego es apto para todas las edades. No recogemos a sabiendas datos personales de nadie, tampoco de menores, y no hay anuncios, chat ni contenido generado por usuarios.</p>
+
+<h2>Cambios</h2>
+<p>Si esta política cambia, publicaremos la nueva versión en esta misma página con su fecha de actualización.</p>
+
+<h2>Contacto</h2>
+<p>Responsable: thesender.net · Email: <a href="mailto:gaminglandbo@gmail.com">gaminglandbo@gmail.com</a> · Web: <a href="https://simba.thesender.net/">simba.thesender.net</a></p>
+</section>
+
+<!-- ======================= ENGLISH ======================= -->
+<section id="en" lang="en">
+<h1>Privacy Policy — Simba: The Way Home</h1>
+<p class="meta">Last updated: October 17, 2026 · Android app <code>net.thesender.simba</code> and web version at simba.thesender.net</p>
+
+<h2>Summary</h2>
+<p>Simba: The Way Home is a free game with <strong>no ads, no purchases and no user accounts</strong>. We do not ask for or collect your name, email, phone number, location, contacts, photos or any other personal data. The game only sends some <strong>anonymous statistics</strong> to show how many people are playing.</p>
+
+<h2>What data the game sends</h2>
+<p>When you open the game, a <strong>random identifier</strong> is generated on your device (24 characters, unrelated to your identity, your Google account or the device hardware). Using that identifier the game sends:</p>
+<table>
+  <tr><th>Data</th><th>Purpose</th></tr>
+  <tr><td>Date and time (server time) of the first and the last time you opened the game</td><td>Counting how many different players there are</td></tr>
+  <tr><td>The furthest level you have reached (for example, <code>2-3</code>)</td><td>Knowing how far players get</td></tr>
+  <tr><td>A "playing now" signal every 30 seconds while the game is open; it is deleted when you leave</td><td>Showing in the menu how many people are playing right now</td></tr>
+  <tr><td>The choice you made with the wolf at the end of the game, one per save slot, linked to another random identifier for that save</td><td>Showing what other players chose when you finish the game</td></tr>
+</table>
+<p>The game also downloads the totals (players online, total players and the count of each choice) to display them. Without a connection the game works exactly the same and simply does not show those numbers.</p>
+
+<h2>Where it is stored</h2>
+<p>These statistics are stored in <strong>Firebase Realtime Database</strong>, a Google service acting as a storage provider. Connections are encrypted (HTTPS). Like any web server, Google may technically process the connection's IP address to deliver the service; the game does <strong>not</strong> store your IP address or link it to the statistics. More information: <a href="https://firebase.google.com/support/privacy">firebase.google.com/support/privacy</a>.</p>
+<p>We do not sell or share this data with third parties, it is not used for advertising and it is not combined with other sources.</p>
+
+<h2>Data that stays on your device</h2>
+<p>Your saved games (progress, stars, lives, fish) and your settings (brightness, volume, language) are stored <strong>only on your device</strong> and are never sent to any server. They are deleted when you uninstall the app or clear its data.</p>
+
+<h2>Android permissions</h2>
+<ul>
+  <li><strong>Internet</strong>: only for the anonymous statistics described above.</li>
+  <li><strong>Vibrate</strong>: for the game's haptic feedback.</li>
+</ul>
+
+<h2>Retention and deletion</h2>
+<p>The "playing now" signal is removed when you close the game (or at most a few minutes later). The anonymous player record and the choices are kept while the game is available, to keep the totals. Because they are not linked to your identity, we cannot tell which one is yours; if you uninstall the app or clear its data, a new identifier is generated and the old one is no longer used. If you still have a question or request, contact us (see below).</p>
+
+<h2>Children</h2>
+<p>The game is suitable for all ages. We do not knowingly collect personal data from anyone, including children, and there are no ads, chat or user-generated content.</p>
+
+<h2>Changes</h2>
+<p>If this policy changes, we will publish the new version on this page with its update date.</p>
+
+<h2>Contact</h2>
+<p>Controller: thesender.net · Email: <a href="mailto:gaminglandbo@gmail.com">gaminglandbo@gmail.com</a> · Website: <a href="https://simba.thesender.net/">simba.thesender.net</a></p>
+</section>
+</main>
+</body>
+</html>

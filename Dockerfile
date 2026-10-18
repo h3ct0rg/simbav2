@@ -9,6 +9,8 @@ COPY nginx.conf /etc/nginx/conf.d/simba.conf
 # (raw/, scripts de Python y demás se excluyen en .dockerignore)
 COPY game/    /usr/share/nginx/html/game/
 COPY sprites/ /usr/share/nginx/html/sprites/
+# Política de privacidad (la pide Google Play): https://simba.thesender.net/privacy.html
+COPY privacy.html /usr/share/nginx/html/privacy.html
 
 EXPOSE 80
 
