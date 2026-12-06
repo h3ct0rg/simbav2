@@ -12,6 +12,8 @@ networks:
 
 services:
   simba:
+    mem_limit: 64m
+    cpus: 0.25
     build: .
     image: simba-game:latest
     container_name: simba-game
