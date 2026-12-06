@@ -19,3 +19,4 @@ historia.md
 videos/frames/
 # Videos de TikTok generados (pesados); los scripts de videos/tools sí se versionan
 videos/*.mp4
+music/raw/

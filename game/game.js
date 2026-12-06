@@ -173,6 +173,7 @@ function unlockAudio() {
       musicBus = AC.createGain(); musicBus.connect(AC.destination);
       applyVolumes();
       startMusic();
+      primeTracks(); // música real (MP3): los reproductores se habilitan dentro del gesto (iOS/Safari)
     } catch (e) { AC = null; }
   }
   if (AC && AC.state === 'suspended') AC.resume();
@@ -297,6 +298,8 @@ function startMusic() {
   musicNext = AC.currentTime + 0.1;
   setInterval(() => {
     if (!AC || AC.state !== 'running') return;
+    updateTracks();
+    if (trackPlaying()) { musicNext = AC.currentTime + 0.05; return; } // suena la pista real: el chiptune calla
     // si el navegador frenó los temporizadores (pestaña oculta, Safari en segundo plano), se saltan las
     // notas atrasadas: antes intentaba programarlas todas de golpe y podía crear miles a la vez
     if (musicNext < AC.currentTime) musicNext = AC.currentTime + 0.05;
@@ -319,9 +322,64 @@ function startMusic() {
 // Pestaña oculta: el audio se pausa (ahorra batería y evita acumular notas); vuelve al regresar
 document.addEventListener('visibilitychange', () => {
   if (!AC) return;
-  if (document.visibilityState === 'hidden') AC.suspend().catch(() => { });
-  else AC.resume().catch(() => { });
+  if (document.visibilityState === 'hidden') { AC.suspend().catch(() => { }); for (const p of TRACK.players) p.el.pause(); }
+  else { AC.resume().catch(() => { }); const p = TRACK.players[TRACK.cur]; if (p && p.key) p.el.play().catch(() => { }); }
 });
+// ---------------- Música real (MP3 de Pixabay, licencia Pixabay) ----------------
+// Una pista por estación, por jefe y para el final. Dos reproductores <audio> que se cruzan con fundido,
+// conectados al canal de música (respeta el volumen de Ajustes). Si una pista no carga, vuelve el chiptune.
+const TRACKS = {
+  spring: 'music/spring.mp3',     // Fantasy Worlds • Enchanted Garden — Vadim_Makes_Sound
+  summer: 'music/summer.mp3',     // Hula Breeze — sounovamusic
+  autumn: 'music/autumn.mp3',     // Minecraft fall mood — lux-aeterna
+  winter12: 'music/winter12.mp3', // Christmas Snowball Fight (loop) — freegroove
+  winter3: 'music/winter3.mp3',   // Magic Christmas — Grand_Project
+  boss1: 'music/boss1.mp3',       // Arcade Boss Funk — themediaguy
+  boss2: 'music/boss2.mp3',       // 80s Style Surf Thrash Instrumental — nickpanek
+  boss3: 'music/boss3.mp3',       // Fighter — Grand_Project
+  boss4: 'music/boss4.mp3',       // A Battle Worthy Of Christmas — potapapel
+  ending: 'music/ending.mp3',     // Christmas – Deck The Halls — ViacheslavStarostin
+};
+// volumen de cada pista (ya vienen igualadas en sonoridad): música de AMBIENTE, por debajo de los efectos
+const TRACK_VOL = { spring: 0.8, summer: 0.75, autumn: 0.8, winter12: 0.72, winter3: 0.8, boss1: 0.68, boss2: 0.62, boss3: 0.66, boss4: 0.68, ending: 0.85 };
+const TRACK = { players: [], cur: 0, want: null, failed: {} };
+function musicTrack() { // qué pista debe sonar ahora
+  if (state === 'ending') return 'ending';
+  if (['menu', 'slots'].includes(state) || (state === 'settings' && settingsFrom === 'menu')) return 'spring';
+  if (state === 'map' || (state === 'settings' && settingsFrom === 'map')) return WORLDS[Math.floor(map.sel / LEVELS_PER_WORLD)].season === 'winter' ? 'winter12' : WORLDS[Math.floor(map.sel / LEVELS_PER_WORLD)].season;
+  if (!LV) return 'spring';
+  const wi = WORLDS.indexOf(LV.world), season = LV.world.season;
+  if (boss && arena && arena.active && !arena.done && ['play', 'dying', 'pause'].includes(state)) return 'boss' + (wi + 1);
+  if (season === 'winter') return ['4-1', '4-2'].includes(LV.id) ? 'winter12' : 'winter3';
+  return season;
+}
+function makeTrackPlayer() {
+  const el = new Audio(); el.loop = true; el.preload = 'auto';
+  const g = AC.createGain(); g.gain.value = 0;
+  try { AC.createMediaElementSource(el).connect(g).connect(musicBus); } catch (e) { return null; }
+  const p = { el, g, key: null };
+  el.addEventListener('error', () => { if (p.key) TRACK.failed[p.key] = true; p.key = null; });
+  return p;
+}
+function primeTracks() {
+  if (TRACK.players.length || !AC || !AC.createMediaElementSource) return;
+  for (let i = 0; i < 2; i++) { const p = makeTrackPlayer(); if (!p) return; TRACK.players.push(p); }
+  for (const p of TRACK.players) { const pr = p.el.play(); if (pr) pr.catch(() => { }); p.el.pause(); } // habilita ambos en el gesto
+  updateTracks();
+}
+const trackPlaying = () => { const p = TRACK.players[TRACK.cur]; return !!(p && p.key && !TRACK.failed[p.key] && !p.el.paused); };
+function updateTracks() {
+  if (!TRACK.players.length) return;
+  const want = musicTrack(), now = AC.currentTime, cur = TRACK.players[TRACK.cur];
+  if (cur.key === want || TRACK.failed[want]) { if (TRACK.failed[want] && cur.key) { cur.g.gain.setTargetAtTime(0, now, 0.2); cur.key = null; } return; }
+  // fundido: la pista actual se apaga y la nueva entra en el otro reproductor
+  if (cur.key) { cur.g.gain.cancelScheduledValues(now); cur.g.gain.setTargetAtTime(0, now, 0.35); const old = cur; setTimeout(() => { if (old !== TRACK.players[TRACK.cur]) old.el.pause(); }, 1800); }
+  TRACK.cur = 1 - TRACK.cur;
+  const nx = TRACK.players[TRACK.cur];
+  nx.key = want; nx.el.src = TRACKS[want] + '?v=' + (window.SPRITES_VERSION || 1); nx.el.currentTime = 0;
+  nx.g.gain.cancelScheduledValues(now); nx.g.gain.setValueAtTime(0, now); nx.g.gain.setTargetAtTime(TRACK_VOL[want] || 0.75, now + 0.15, 0.4);
+  const pr = nx.el.play(); if (pr) pr.catch(() => { });
+}
 const SFX = {
   jump: () => beep(330, 700, 0.13, 'square', 0.05),
   stomp: () => { beep(500, 120, 0.14, 'square', 0.07); beep(900, 400, 0.08, 'triangle', 0.05, 0.03); },
