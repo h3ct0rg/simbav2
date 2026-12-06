@@ -1,34 +1,6 @@
 {
  "owner_base": "https://backblaze.pixellab.ai/file/pixellab-characters/a3105ed2-7608-4e57-832f-3042d4343a87",
  "characters": {
-  "hero": {
-   "id": "9cf92fa4-8c5e-47a5-95e2-ff432540f02d",
-   "outline": "#2b2440",
-   "anims": {
-    "idle": {
-     "anim_id": "f324fb3d-3f3e-4d80-b53a-40a0d316cc85",
-     "count": 8,
-     "fps": 8,
-     "align_feet": true
-    },
-    "run": {
-     "anim_id": "4e47474b-3977-41c3-8b24-abc0ceb40dc0",
-     "count": 8,
-     "fps": 12
-    },
-    "jump": {
-     "anim_id": "7120db71-78cb-4c37-89d3-8637562ee340",
-     "count": 8,
-     "fps": 10
-    },
-    "lying": {
-     "anim_id": "ba100283-7e53-414d-bd73-aacda221c668",
-     "count": 10,
-     "fps": 5,
-     "align_feet": true
-    }
-   }
-  },
   "mother": {
    "id": "71c92b45-c37a-4963-bb07-3260db4f075e",
    "anims": {
@@ -269,10 +241,6 @@
   },
   "mom_lying": {
    "url": "https://api.pixellab.ai/mcp/images/5699a24a-01aa-4784-9b13-6d7271167ba9/download"
-  },
-  "hero_lying": {
-   "url": "https://api.pixellab.ai/mcp/images/8e5abdc5-4273-4b09-ac70-e8f9567d4cec/download",
-   "palette_from": "raw/hero/rotations/east.png"
   }
  },
  "tilesets": {
@@ -413,6 +381,59 @@
       "raw/mother_walk/8.png"
      ],
      "fps": 9
+    }
+   }
+  },
+  "hero": {
+   "source": "POC Simba HD: create_image_pro 43b91a31 (opción A1) + animate_image (run 6158409b, idle 64a6d92b, jump 3f09dbb2, lie 7a89ea74)",
+   "anims": {
+    "idle": {
+     "files": [
+      "raw/hero_hd/idle/0.png",
+      "raw/hero_hd/idle/1.png",
+      "raw/hero_hd/idle/2.png",
+      "raw/hero_hd/idle/3.png",
+      "raw/hero_hd/idle/4.png",
+      "raw/hero_hd/idle/5.png",
+      "raw/hero_hd/idle/6.png",
+      "raw/hero_hd/idle/7.png",
+      "raw/hero_hd/idle/8.png",
+      "raw/hero_hd/idle/9.png",
+      "raw/hero_hd/idle/10.png"
+     ],
+     "fps": 6
+    },
+    "run": {
+     "files": [
+      "raw/hero_hd/run/0.png",
+      "raw/hero_hd/run/1.png",
+      "raw/hero_hd/run/2.png",
+      "raw/hero_hd/run/3.png",
+      "raw/hero_hd/run/4.png",
+      "raw/hero_hd/run/5.png",
+      "raw/hero_hd/run/6.png",
+      "raw/hero_hd/run/7.png"
+     ],
+     "fps": 12
+    },
+    "jump": {
+     "files": [
+      "raw/hero_hd/jump/0.png",
+      "raw/hero_hd/jump/1.png",
+      "raw/hero_hd/jump/2.png",
+      "raw/hero_hd/jump/3.png",
+      "raw/hero_hd/jump/4.png",
+      "raw/hero_hd/jump/5.png",
+      "raw/hero_hd/jump/6.png",
+      "raw/hero_hd/jump/7.png"
+     ],
+     "fps": 10
+    },
+    "lying": {
+     "files": [
+      "raw/hero_hd/lying/0.png"
+     ],
+     "fps": 5
     }
    }
   }

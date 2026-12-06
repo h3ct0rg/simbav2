@@ -1,67 +1,5 @@
 // Generado por build_sprites.py — no editar a mano
 window.SPRITES = {
- "hero": {
-  "anims": {
-   "idle": {
-    "fps": 8,
-    "frames": [
-     "hero/idle/0.png",
-     "hero/idle/1.png",
-     "hero/idle/2.png",
-     "hero/idle/3.png",
-     "hero/idle/4.png",
-     "hero/idle/5.png",
-     "hero/idle/6.png",
-     "hero/idle/7.png"
-    ]
-   },
-   "run": {
-    "fps": 12,
-    "frames": [
-     "hero/run/0.png",
-     "hero/run/1.png",
-     "hero/run/2.png",
-     "hero/run/3.png",
-     "hero/run/4.png",
-     "hero/run/5.png",
-     "hero/run/6.png",
-     "hero/run/7.png"
-    ]
-   },
-   "jump": {
-    "fps": 10,
-    "frames": [
-     "hero/jump/0.png",
-     "hero/jump/1.png",
-     "hero/jump/2.png",
-     "hero/jump/3.png",
-     "hero/jump/4.png",
-     "hero/jump/5.png",
-     "hero/jump/6.png",
-     "hero/jump/7.png"
-    ]
-   },
-   "lying": {
-    "fps": 5,
-    "frames": [
-     "hero/lying/0.png",
-     "hero/lying/1.png",
-     "hero/lying/2.png",
-     "hero/lying/3.png",
-     "hero/lying/4.png",
-     "hero/lying/5.png",
-     "hero/lying/6.png",
-     "hero/lying/7.png",
-     "hero/lying/8.png",
-     "hero/lying/9.png"
-    ]
-   }
-  },
-  "size": [
-   80,
-   65
-  ]
- },
  "mother": {
   "anims": {
    "idle": {
@@ -355,6 +293,58 @@ window.SPRITES = {
      "mother_walk/walk/5.png",
      "mother_walk/walk/6.png",
      "mother_walk/walk/7.png"
+    ]
+   }
+  }
+ },
+ "hero": {
+  "anims": {
+   "idle": {
+    "fps": 6,
+    "frames": [
+     "hero/idle/0.png",
+     "hero/idle/1.png",
+     "hero/idle/2.png",
+     "hero/idle/3.png",
+     "hero/idle/4.png",
+     "hero/idle/5.png",
+     "hero/idle/6.png",
+     "hero/idle/7.png",
+     "hero/idle/8.png",
+     "hero/idle/9.png",
+     "hero/idle/10.png"
+    ]
+   },
+   "run": {
+    "fps": 12,
+    "frames": [
+     "hero/run/0.png",
+     "hero/run/1.png",
+     "hero/run/2.png",
+     "hero/run/3.png",
+     "hero/run/4.png",
+     "hero/run/5.png",
+     "hero/run/6.png",
+     "hero/run/7.png"
+    ]
+   },
+   "jump": {
+    "fps": 10,
+    "frames": [
+     "hero/jump/0.png",
+     "hero/jump/1.png",
+     "hero/jump/2.png",
+     "hero/jump/3.png",
+     "hero/jump/4.png",
+     "hero/jump/5.png",
+     "hero/jump/6.png",
+     "hero/jump/7.png"
+    ]
+   },
+   "lying": {
+    "fps": 5,
+    "frames": [
+     "hero/lying/0.png"
     ]
    }
   }
@@ -3900,7 +3890,6 @@ window.SPRITES = {
   ]
  ],
  "mom_lying": "mom_lying/mom_lying.png",
- "hero_lying": "hero_lying/hero_lying.png",
  "interior_window": "interior_window/interior_window.png",
  "interior_window_box": [
   160,

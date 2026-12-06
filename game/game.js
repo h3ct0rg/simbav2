@@ -93,6 +93,11 @@ const A = {
   motherWalk: loadSet(S.mother_walk), interiorWindow: imgOrNull(S.interior_window),
 };
 
+// Simba HD (prueba de concepto): sus frames tienen más resolución; se dibujan reducidos
+// para que en pantalla mida lo mismo que antes, pero con mucho más detalle.
+const HERO_SCALE = 0.72;
+if (A.hero) for (const k in A.hero.anims) for (const f of A.hero.anims[k].frames) f.drawScale = HERO_SCALE;
+
 // ---------------- Estaciones ----------------
 const AUTUMN_HORIZON = 200; // fila de la imagen de otoño donde la hierba toca la tierra
 const WINTER_HORIZON = 194; // fila de la imagen de invierno donde la nieve del fondo toca el suelo
@@ -116,6 +121,7 @@ const frameAt = (an, t, fps) => an.frames[Math.floor(t * (fps || an.fps)) % an.f
 // Dibuja un frame con los pies en (x, y), centrado horizontalmente
 function drawFrame(f, x, y, flip, sx = 1, sy = 1, alpha = 1) {
   if (!ok(f)) return false;
+  if (f.drawScale) { sx *= f.drawScale; sy *= f.drawScale; } // sprites en alta resolución (Simba HD)
   ctx.save();
   ctx.globalAlpha = alpha;
   ctx.translate(Math.round(x), Math.round(y));
