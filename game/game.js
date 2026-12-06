@@ -18,12 +18,16 @@ canvas.width = VW; canvas.height = VH;
 // todos sus píxeles miden lo mismo. Antes se estiraba una imagen de 640x360 por un factor
 // no entero y todo se veía dentado y de baja calidad.
 let RS = 1;
+const MAX_RS = 4;
 function resize() {
   let s = Math.min(innerWidth / VW, innerHeight / VH);
   const pixel = SETTINGS.display === 'pixel';
   if (pixel && s >= 1) s = Math.floor(s); // "Píxel perfecto": escala entera en pantalla
-  const dpr = window.devicePixelRatio || 1;
-  RS = Math.max(1, Math.ceil(s * dpr - 0.01));
+  // Límite de resolución interna: sin él, en un Mac Retina a pantalla completa el canvas llegaba a
+  // 5120x2880 (casi el máximo de Safari) y en iPhone a 2560x1440; redibujarlo 60 veces por segundo
+  // colgaba Safari. Con densidad máx. 2 y escala máx. 4 (2560x1440 como mucho) se ve igual de nítido.
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  RS = clamp(Math.ceil(s * dpr - 0.01), 1, MAX_RS);
   if (canvas.width !== VW * RS) { canvas.width = VW * RS; canvas.height = VH * RS; }
   canvas.style.width = Math.floor(VW * s) + 'px';
   canvas.style.height = Math.floor(VH * s) + 'px';
@@ -31,10 +35,11 @@ function resize() {
   // da mejor resultado que el "vecino más cercano" (salvo en modo píxel perfecto, donde coincide)
   canvas.style.imageRendering = pixel && Math.abs(VW * RS - VW * s * dpr) < 1 ? 'pixelated' : 'auto';
 }
-addEventListener('resize', resize); resize();
+addEventListener('resize', resize);
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const lerp = (a, b, t) => a + (b - a) * t;
+resize();
 
 // ---------------- Assets ----------------
 const S = window.SPRITES || {};
@@ -259,6 +264,9 @@ function startMusic() {
   musicNext = AC.currentTime + 0.1;
   setInterval(() => {
     if (!AC || AC.state !== 'running') return;
+    // si el navegador frenó los temporizadores (pestaña oculta, Safari en segundo plano), se saltan las
+    // notas atrasadas: antes intentaba programarlas todas de golpe y podía crear miles a la vez
+    if (musicNext < AC.currentTime) musicNext = AC.currentTime + 0.05;
     while (musicNext < AC.currentTime + 0.25) { // programa notas con antelación (sin cortes)
       const m = musicCfg(), BEAT = 60 / m.bpm / 2; // duración de una corchea
       const i = musicStep % m.melody.length;
@@ -275,6 +283,12 @@ function startMusic() {
     }
   }, 60);
 }
+// Pestaña oculta: el audio se pausa (ahorra batería y evita acumular notas); vuelve al regresar
+document.addEventListener('visibilitychange', () => {
+  if (!AC) return;
+  if (document.visibilityState === 'hidden') AC.suspend().catch(() => { });
+  else AC.resume().catch(() => { });
+});
 const SFX = {
   jump: () => beep(330, 700, 0.13, 'square', 0.05),
   stomp: () => { beep(500, 120, 0.14, 'square', 0.07); beep(900, 400, 0.08, 'triangle', 0.05, 0.03); },
@@ -1878,19 +1892,25 @@ function drawSavedBadge() {
 // el movimiento en pantalla es uniforme (sin tirones) y la física sigue estable.
 let last = performance.now();
 const STEP = 1 / 120;
+let frameErrors = 0;
 function frame(now) {
-  const dt = Math.min(0.05, (now - last) / 1000); last = now;
-  const blocked = portraitBlocked();
-  if (!blocked) {
-    menuT += dt;
-    const steps = Math.max(1, Math.ceil(dt / STEP - 0.01));
-    for (let i = 0; i < steps; i++) update(dt / steps);
-  }
-  // los controles táctiles solo se muestran durante la partida
-  document.documentElement.classList.toggle('playing', state === 'play');
-  document.documentElement.classList.toggle('in-menu', state === 'menu' && !portraitBlocked());
-  render(blocked ? 0 : dt);
+  // el siguiente frame se pide primero: si algo falla en este, el juego no se queda congelado
   requestAnimationFrame(frame);
+  const dt = Math.min(0.05, Math.max(0, (now - last) / 1000)); last = now;
+  try {
+    const blocked = portraitBlocked();
+    if (!blocked) {
+      menuT += dt;
+      const steps = Math.max(1, Math.ceil(dt / STEP - 0.01));
+      for (let i = 0; i < steps; i++) update(dt / steps);
+    }
+    // los controles táctiles solo se muestran durante la partida
+    document.documentElement.classList.toggle('playing', state === 'play');
+    document.documentElement.classList.toggle('in-menu', state === 'menu' && !portraitBlocked());
+    render(blocked ? 0 : dt);
+  } catch (e) {
+    if (frameErrors++ < 5) console.error('Error en el frame:', e); // se registra, pero el juego sigue
+  }
 }
 startLevel(ALL_LEVELS[0].id); state = 'menu'; // prepara un nivel detrás del menú
 applySettings();

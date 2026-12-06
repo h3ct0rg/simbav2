@@ -14,3 +14,8 @@ Thumbs.db
 
 # Guion del juego (privado, no se publica)
 historia.md
+
+# Cuadros temporales de los videos de TikTok (se regeneran con videos/tools)
+videos/frames/
+# Videos de TikTok generados (pesados); los scripts de videos/tools sí se versionan
+videos/*.mp4
