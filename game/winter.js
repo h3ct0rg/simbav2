@@ -33,7 +33,7 @@ function buildWinter(a) {
   // muñecos de nieve: quietos, lanzan bolas de nieve en arco
   for (const s of a.snowmen) a.enemies.push({ type: 'snowman', x: s.c * TS + 1, y: (s.r + 1) * TS - 40, w: 30, h: 40, vx: 0, vy: 0,
     alive: true, deadT: 0, animT: Math.random() * 3, throwT: 1.2 + Math.random(), facing: -1 });
-  a.decor = LV.world.season === 'winter' && !a.isRoom ? placeDecor(a) : [];
+  a.decor = a.isRoom ? [] : LV.world.season === 'winter' ? placeDecor(a) : LV.world.season === 'spring' ? placeDecor(a, SPRING_KINDS) : [];
 }
 const makeIcicle = (x, y, arenaOne) => ({ x, y0: y, y, st: 'hang', t: 0, vy: 0, arena: arenaOne, grow: 1 });
 
@@ -223,7 +223,10 @@ function seeded(str) {
   for (const ch of str) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
   return () => { h = Math.imul(h ^ (h >>> 15), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); return ((h ^= h >>> 16) >>> 0) / 4294967296; };
 }
-function placeDecor(a) {
+// Primavera HD: flores, arbustos y detalles (los nombres de los sprites spring_*)
+const SPRING_KINDS = ['tulips', 'daffodils', 'bush', 'lupine', 'daisies', 'mushroom', 'rock', 'butterfly', 'fence', 'sapling',
+  'clover', 'sunflower', 'grass', 'stump', 'sign', 'birdhouse', 'tulips', 'daisies', 'grass', 'bush'];
+function placeDecor(a, springKinds) {
   const rnd = seeded(LV.id + 'decor'), out = [];
   const busy = new Set();
   const mark = (c, r = 2) => { for (let d = -r; d <= r; d++) busy.add(c + d); };
@@ -236,7 +239,7 @@ function placeDecor(a) {
     return null;
   };
   const free = (c, n) => { for (let i = 0; i < n; i++) { const r = surface(c + i); if (r === null || r !== surface(c) || busy.has(c + i)) return false; } return true; };
-  const KINDS = ['tree', 'tree', 'lamps', 'gifts', 'candy', 'tree', 'gifts', 'lamps', 'candy'];
+  const KINDS = springKinds || ['tree', 'tree', 'lamps', 'gifts', 'candy', 'tree', 'gifts', 'lamps', 'candy'];
   let c = 5 + Math.floor(rnd() * 4);
   while (c < a.cols - 6) {
     const kind = KINDS[Math.floor(rnd() * KINDS.length)];
@@ -245,9 +248,10 @@ function placeDecor(a) {
       const r = surface(c), y = r * TS;
       if (kind === 'lamps') { // dos faroles con una guirnalda de luces entre ellos
         out.push({ kind: 'lamp', x: c * TS + 16, y }, { kind: 'lamp', x: (c + 5) * TS + 16, y, garlandFrom: (c) * TS + 16 });
-      } else out.push({ kind, x: c * TS + (kind === 'tree' ? 32 : 16), y, ph: rnd() * 6 });
+      } else if (springKinds) out.push({ kind: 'spring', name: kind, x: c * TS + 16, y, flip: rnd() < 0.5 });
+      else out.push({ kind, x: c * TS + (kind === 'tree' ? 32 : 16), y, ph: rnd() * 6 });
       mark(c + need - 1, 1);
-      c += need + 6 + Math.floor(rnd() * 7);
+      c += need + (springKinds ? 2 + Math.floor(rnd() * 4) : 6 + Math.floor(rnd() * 7));
     } else c += 1;
   }
   return out;
@@ -292,6 +296,7 @@ function drawDecor(cx, cy, front) {
   for (const d of AR.decor) {
     const x = d.x - cx, y = d.y - cy + 3;
     if (x < -80 || x > VW + 80) continue;
+    if (d.kind === 'spring') { drawFrame(A.spring[d.name], x, y, d.flip); continue; }
     if (d.kind === 'lamp') {
       if (d.garlandFrom !== undefined) drawGarland(d.garlandFrom, d.x, d.y - 66, cx, cy);
       const im = A.lamp, sc = 0.8;

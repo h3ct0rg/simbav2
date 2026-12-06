@@ -1,60 +1,6 @@
 {
  "owner_base": "https://backblaze.pixellab.ai/file/pixellab-characters/a3105ed2-7608-4e57-832f-3042d4343a87",
  "characters": {
-  "mother": {
-   "id": "71c92b45-c37a-4963-bb07-3260db4f075e",
-   "anims": {
-    "idle": {
-     "anim_id": "c3e58855-8342-44b1-9b4f-316c78382cf6",
-     "count": 8,
-     "fps": 6,
-     "align_feet": true
-    }
-   }
-  },
-  "dog": {
-   "id": "ec152885-a328-4486-a0f4-fd3758893b74",
-   "anims": {
-    "walk": {
-     "anim_id": "9e87f3b5-70d6-468d-9821-eef70a13ae2e",
-     "count": 6,
-     "fps": 8
-    }
-   }
-  },
-  "bruto": {
-   "owner_base": "https://backblaze.pixellab.ai/file/pixellab-characters/c25254bb-ef57-49e6-b342-82e9e2f3527c",
-   "id": "b040deee-3a25-4524-9e26-462f8c4b1a87",
-   "anims": {
-    "charge": {
-     "anim_id": "cd0389aa-f192-438b-9618-a9b078a10886",
-     "count": 6,
-     "fps": 14
-    },
-    "bark": {
-     "anim_id": "01f59d62-7606-4381-8588-12798f8196d1",
-     "count": 6,
-     "fps": 10,
-     "align_feet": true
-    },
-    "idle": {
-     "rotation": "east"
-    }
-   }
-  },
-  "kitten": {
-   "owner_base": "https://backblaze.pixellab.ai/file/pixellab-characters/c25254bb-ef57-49e6-b342-82e9e2f3527c",
-   "id": "f6c38503-8851-40c6-b1ba-95f3640d9a4d",
-   "outline": "#2b2440",
-   "anims": {
-    "sit": {
-     "anim_id": "12a40649-2a9e-4596-9762-be2a3cad51aa",
-     "count": 8,
-     "fps": 5,
-     "align_feet": true
-    }
-   }
-  },
   "wolf": {
    "owner_base": "https://backblaze.pixellab.ai/file/pixellab-characters/fc23e9ec-b616-4bfb-b968-596ce2715043",
    "id": "93175400-2f9f-4ee3-a97e-9c0f6defca49",
@@ -107,15 +53,8 @@
   }
  },
  "images": {
-  "bat": {
-   "url": "https://api.pixellab.ai/mcp/images/495be581-3471-47ed-baa1-049465a98642/download"
-  },
-  "rat": {
-   "url": "https://api.pixellab.ai/mcp/images/9166e9b0-1448-45be-9085-5c6db7cb4541/download"
-  },
   "mother_thin": {
-   "url": "https://api.pixellab.ai/mcp/images/27e44334-faff-4884-a31a-606b44dd0941/download",
-   "palette_from": "raw/mother/rotations/east.png",
+   "file": "raw/w1hd/mother_thin.png",
    "slim_variants": [
     0.55,
     0.68,
@@ -123,18 +62,18 @@
    ]
   },
   "bg": {
-   "url": "https://api.pixellab.ai/mcp/images/a1628ced-964d-42be-b2c3-a401566fb32d/download",
+   "file": "raw/w1hd/bg.png",
    "crop": false
   },
   "cave_bg": {
-   "url": "https://api.pixellab.ai/mcp/images/eeb7c921-1f92-467d-a132-1590b40608c7/download",
+   "file": "raw/w1hd/cave_bg.png",
    "crop": false
   },
   "cave_door": {
-   "url": "https://api.pixellab.ai/mcp/images/332c91ed-3c90-42ea-8943-00a549e842b1/download"
+   "file": "raw/w1hd/cave_door.png"
   },
   "tree_door": {
-   "url": "https://api.pixellab.ai/mcp/images/592c2ac3-d697-4b4a-a471-9634938f2b07/download"
+   "file": "raw/w1hd/tree_door.png"
   },
   "life_icon": {
    "url": "https://api.pixellab.ai/mcp/images/7f5bf126-8ccc-457a-b967-677c4c60ee1f/download"
@@ -240,24 +179,81 @@
    ]
   },
   "mom_lying": {
-   "url": "https://api.pixellab.ai/mcp/images/5699a24a-01aa-4784-9b13-6d7271167ba9/download"
+   "file": "raw/w1hd/mom_lying.png"
+  },
+  "bg_grove": {
+   "file": "raw/w1hd/bg_grove.png",
+   "fade_x": 28
+  },
+  "spring_tulips": {
+   "file": "raw/w1hd/spring/tulips.png"
+  },
+  "spring_daffodils": {
+   "file": "raw/w1hd/spring/daffodils.png"
+  },
+  "spring_bush": {
+   "file": "raw/w1hd/spring/bush.png"
+  },
+  "spring_lupine": {
+   "file": "raw/w1hd/spring/lupine.png"
+  },
+  "spring_daisies": {
+   "file": "raw/w1hd/spring/daisies.png"
+  },
+  "spring_mushroom": {
+   "file": "raw/w1hd/spring/mushroom.png"
+  },
+  "spring_rock": {
+   "file": "raw/w1hd/spring/rock.png"
+  },
+  "spring_butterfly": {
+   "file": "raw/w1hd/spring/butterfly.png"
+  },
+  "spring_fence": {
+   "file": "raw/w1hd/spring/fence.png"
+  },
+  "spring_sapling": {
+   "file": "raw/w1hd/spring/sapling.png"
+  },
+  "spring_clover": {
+   "file": "raw/w1hd/spring/clover.png"
+  },
+  "spring_sunflower": {
+   "file": "raw/w1hd/spring/sunflower.png"
+  },
+  "spring_grass": {
+   "file": "raw/w1hd/spring/grass.png"
+  },
+  "spring_stump": {
+   "file": "raw/w1hd/spring/stump.png"
+  },
+  "spring_sign": {
+   "file": "raw/w1hd/spring/sign.png"
+  },
+  "spring_birdhouse": {
+   "file": "raw/w1hd/spring/birdhouse.png"
   }
  },
  "tilesets": {
   "tiles": {
+   "image": "raw/tileset_hd.png",
+   "meta": "raw/tileset_hd_meta.json"
+  },
+  "tiles_classic": {
    "image": "raw/tileset.png",
-   "meta": "raw/tileset_meta.json"
+   "meta": "raw/tileset_meta.json",
+   "note": "tileset de primavera original: base de los recoloreados de otoño e invierno"
   },
   "tiles_summer": {
    "image": "raw/tileset_summer.png",
    "meta": "raw/tileset_summer_meta.json"
   },
   "tiles_autumn": {
-   "recolor_from": "tiles",
+   "recolor_from": "tiles_classic",
    "note": "el tileset generado (raw/tileset_autumn.png) salió con fondo opaco y ladrillos; se recolorea el de primavera"
   },
   "tiles_winter": {
-   "recolor_from": "tiles",
+   "recolor_from": "tiles_classic",
    "style": "winter",
    "note": "el tileset generado (raw/tileset_winter.png) salió como ladrillos de hielo muy llamativos; se recolorea el de primavera (nieve sobre tierra helada)"
   }
@@ -367,18 +363,18 @@
    }
   },
   "mother_walk": {
-   "source": "animate_image 434aa380-0d22-46d2-b547-050adee318ec sobre la rotación east de mamá",
+   "source": "POC w1 HD",
    "anims": {
     "walk": {
      "files": [
-      "raw/mother_walk/1.png",
-      "raw/mother_walk/2.png",
-      "raw/mother_walk/3.png",
-      "raw/mother_walk/4.png",
-      "raw/mother_walk/5.png",
-      "raw/mother_walk/6.png",
-      "raw/mother_walk/7.png",
-      "raw/mother_walk/8.png"
+      "raw/w1hd/mom_walk/0.png",
+      "raw/w1hd/mom_walk/1.png",
+      "raw/w1hd/mom_walk/2.png",
+      "raw/w1hd/mom_walk/3.png",
+      "raw/w1hd/mom_walk/4.png",
+      "raw/w1hd/mom_walk/5.png",
+      "raw/w1hd/mom_walk/6.png",
+      "raw/w1hd/mom_walk/7.png"
      ],
      "fps": 9
     }
@@ -434,6 +430,138 @@
       "raw/hero_hd/lying/0.png"
      ],
      "fps": 5
+    }
+   }
+  },
+  "rat": {
+   "source": "POC w1 HD",
+   "anims": {
+    "run": {
+     "files": [
+      "raw/w1hd/rat_run/0.png",
+      "raw/w1hd/rat_run/1.png",
+      "raw/w1hd/rat_run/2.png",
+      "raw/w1hd/rat_run/3.png",
+      "raw/w1hd/rat_run/4.png",
+      "raw/w1hd/rat_run/5.png",
+      "raw/w1hd/rat_run/6.png",
+      "raw/w1hd/rat_run/7.png"
+     ],
+     "fps": 14
+    }
+   }
+  },
+  "bat": {
+   "source": "POC w1 HD",
+   "anims": {
+    "fly": {
+     "files": [
+      "raw/w1hd/bat_fly/0.png",
+      "raw/w1hd/bat_fly/1.png",
+      "raw/w1hd/bat_fly/2.png",
+      "raw/w1hd/bat_fly/3.png",
+      "raw/w1hd/bat_fly/4.png",
+      "raw/w1hd/bat_fly/5.png",
+      "raw/w1hd/bat_fly/6.png",
+      "raw/w1hd/bat_fly/7.png"
+     ],
+     "fps": 12
+    }
+   }
+  },
+  "dog": {
+   "source": "POC w1 HD",
+   "anims": {
+    "walk": {
+     "files": [
+      "raw/w1hd/dog_walk/0.png",
+      "raw/w1hd/dog_walk/1.png",
+      "raw/w1hd/dog_walk/2.png",
+      "raw/w1hd/dog_walk/3.png",
+      "raw/w1hd/dog_walk/4.png",
+      "raw/w1hd/dog_walk/5.png",
+      "raw/w1hd/dog_walk/6.png",
+      "raw/w1hd/dog_walk/7.png"
+     ],
+     "fps": 9
+    }
+   }
+  },
+  "kitten": {
+   "source": "POC w1 HD",
+   "anims": {
+    "sit": {
+     "files": [
+      "raw/w1hd/kitten_sit/0.png",
+      "raw/w1hd/kitten_sit/1.png",
+      "raw/w1hd/kitten_sit/2.png",
+      "raw/w1hd/kitten_sit/3.png",
+      "raw/w1hd/kitten_sit/4.png",
+      "raw/w1hd/kitten_sit/5.png",
+      "raw/w1hd/kitten_sit/6.png",
+      "raw/w1hd/kitten_sit/7.png",
+      "raw/w1hd/kitten_sit/8.png",
+      "raw/w1hd/kitten_sit/9.png",
+      "raw/w1hd/kitten_sit/10.png",
+      "raw/w1hd/kitten_sit/11.png"
+     ],
+     "fps": 5
+    }
+   }
+  },
+  "mother": {
+   "source": "POC w1 HD",
+   "anims": {
+    "idle": {
+     "files": [
+      "raw/w1hd/mom_idle/0.png",
+      "raw/w1hd/mom_idle/1.png",
+      "raw/w1hd/mom_idle/2.png",
+      "raw/w1hd/mom_idle/3.png",
+      "raw/w1hd/mom_idle/4.png",
+      "raw/w1hd/mom_idle/5.png",
+      "raw/w1hd/mom_idle/6.png",
+      "raw/w1hd/mom_idle/7.png",
+      "raw/w1hd/mom_idle/8.png"
+     ],
+     "fps": 6
+    }
+   }
+  },
+  "bruto": {
+   "source": "POC w1 HD",
+   "anims": {
+    "charge": {
+     "files": [
+      "raw/w1hd/bruto_charge/0.png",
+      "raw/w1hd/bruto_charge/1.png",
+      "raw/w1hd/bruto_charge/2.png",
+      "raw/w1hd/bruto_charge/3.png",
+      "raw/w1hd/bruto_charge/4.png",
+      "raw/w1hd/bruto_charge/5.png",
+      "raw/w1hd/bruto_charge/6.png",
+      "raw/w1hd/bruto_charge/7.png"
+     ],
+     "fps": 14
+    },
+    "bark": {
+     "files": [
+      "raw/w1hd/bruto_bark/0.png",
+      "raw/w1hd/bruto_bark/1.png",
+      "raw/w1hd/bruto_bark/2.png",
+      "raw/w1hd/bruto_bark/3.png",
+      "raw/w1hd/bruto_bark/4.png",
+      "raw/w1hd/bruto_bark/5.png",
+      "raw/w1hd/bruto_bark/6.png",
+      "raw/w1hd/bruto_bark/7.png"
+     ],
+     "fps": 10
+    },
+    "idle": {
+     "files": [
+      "raw/w1hd/bruto_idle/0.png"
+     ],
+     "fps": 1
     }
    }
   }

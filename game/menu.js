@@ -220,7 +220,8 @@ function drawMenuScene(dt) {
   drawBackground(menuT * 25, MENU_GY);
   // murciélago cruzando el cielo
   const bx = ((menuT * 70) % (VW + 200)) - 100;
-  if (ok(A.bat)) drawFrame(A.bat, bx, 70 + Math.sin(menuT * 2.5) * 18, true, 0.8, 0.8 * (1 + Math.sin(menuT * 18) * 0.12));
+  const fly = anim(A.batSet, 'fly');
+  if (fly) drawFrame(frameAt(fly, menuT), bx, 70 + Math.sin(menuT * 2.5) * 18, false, 0.8, 0.8);
   drawGroundStrip();
   // mamá (mira a la izquierda) y Simba
   const mom = anim(A.mother, 'idle');

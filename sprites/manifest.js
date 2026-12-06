@@ -1,102 +1,5 @@
 // Generado por build_sprites.py — no editar a mano
 window.SPRITES = {
- "mother": {
-  "anims": {
-   "idle": {
-    "fps": 6,
-    "frames": [
-     "mother/idle/0.png",
-     "mother/idle/1.png",
-     "mother/idle/2.png",
-     "mother/idle/3.png",
-     "mother/idle/4.png",
-     "mother/idle/5.png",
-     "mother/idle/6.png",
-     "mother/idle/7.png"
-    ]
-   }
-  },
-  "size": [
-   66,
-   46
-  ]
- },
- "dog": {
-  "anims": {
-   "walk": {
-    "fps": 8,
-    "frames": [
-     "dog/walk/0.png",
-     "dog/walk/1.png",
-     "dog/walk/2.png",
-     "dog/walk/3.png",
-     "dog/walk/4.png",
-     "dog/walk/5.png"
-    ]
-   }
-  },
-  "size": [
-   70,
-   44
-  ]
- },
- "bruto": {
-  "anims": {
-   "charge": {
-    "fps": 14,
-    "frames": [
-     "bruto/charge/0.png",
-     "bruto/charge/1.png",
-     "bruto/charge/2.png",
-     "bruto/charge/3.png",
-     "bruto/charge/4.png",
-     "bruto/charge/5.png"
-    ]
-   },
-   "bark": {
-    "fps": 10,
-    "frames": [
-     "bruto/bark/0.png",
-     "bruto/bark/1.png",
-     "bruto/bark/2.png",
-     "bruto/bark/3.png",
-     "bruto/bark/4.png",
-     "bruto/bark/5.png"
-    ]
-   },
-   "idle": {
-    "fps": 10,
-    "frames": [
-     "bruto/idle/0.png"
-    ]
-   }
-  },
-  "size": [
-   148,
-   98
-  ]
- },
- "kitten": {
-  "anims": {
-   "sit": {
-    "fps": 5,
-    "frames": [
-     "kitten/sit/0.png",
-     "kitten/sit/1.png",
-     "kitten/sit/2.png",
-     "kitten/sit/3.png",
-     "kitten/sit/4.png",
-     "kitten/sit/5.png",
-     "kitten/sit/6.png",
-     "kitten/sit/7.png"
-    ]
-   }
-  },
-  "size": [
-   54,
-   35
-  ]
- },
  "wolf": {
   "anims": {
    "idle": {
@@ -349,8 +252,132 @@ window.SPRITES = {
    }
   }
  },
- "bat": "bat/bat.png",
- "rat": "rat/rat.png",
+ "rat": {
+  "anims": {
+   "run": {
+    "fps": 14,
+    "frames": [
+     "rat/run/0.png",
+     "rat/run/1.png",
+     "rat/run/2.png",
+     "rat/run/3.png",
+     "rat/run/4.png",
+     "rat/run/5.png",
+     "rat/run/6.png",
+     "rat/run/7.png"
+    ]
+   }
+  }
+ },
+ "bat": {
+  "anims": {
+   "fly": {
+    "fps": 12,
+    "frames": [
+     "bat/fly/0.png",
+     "bat/fly/1.png",
+     "bat/fly/2.png",
+     "bat/fly/3.png",
+     "bat/fly/4.png",
+     "bat/fly/5.png",
+     "bat/fly/6.png",
+     "bat/fly/7.png"
+    ]
+   }
+  }
+ },
+ "dog": {
+  "anims": {
+   "walk": {
+    "fps": 9,
+    "frames": [
+     "dog/walk/0.png",
+     "dog/walk/1.png",
+     "dog/walk/2.png",
+     "dog/walk/3.png",
+     "dog/walk/4.png",
+     "dog/walk/5.png",
+     "dog/walk/6.png",
+     "dog/walk/7.png"
+    ]
+   }
+  }
+ },
+ "kitten": {
+  "anims": {
+   "sit": {
+    "fps": 5,
+    "frames": [
+     "kitten/sit/0.png",
+     "kitten/sit/1.png",
+     "kitten/sit/2.png",
+     "kitten/sit/3.png",
+     "kitten/sit/4.png",
+     "kitten/sit/5.png",
+     "kitten/sit/6.png",
+     "kitten/sit/7.png",
+     "kitten/sit/8.png",
+     "kitten/sit/9.png",
+     "kitten/sit/10.png",
+     "kitten/sit/11.png"
+    ]
+   }
+  }
+ },
+ "mother": {
+  "anims": {
+   "idle": {
+    "fps": 6,
+    "frames": [
+     "mother/idle/0.png",
+     "mother/idle/1.png",
+     "mother/idle/2.png",
+     "mother/idle/3.png",
+     "mother/idle/4.png",
+     "mother/idle/5.png",
+     "mother/idle/6.png",
+     "mother/idle/7.png",
+     "mother/idle/8.png"
+    ]
+   }
+  }
+ },
+ "bruto": {
+  "anims": {
+   "charge": {
+    "fps": 14,
+    "frames": [
+     "bruto/charge/0.png",
+     "bruto/charge/1.png",
+     "bruto/charge/2.png",
+     "bruto/charge/3.png",
+     "bruto/charge/4.png",
+     "bruto/charge/5.png",
+     "bruto/charge/6.png",
+     "bruto/charge/7.png"
+    ]
+   },
+   "bark": {
+    "fps": 10,
+    "frames": [
+     "bruto/bark/0.png",
+     "bruto/bark/1.png",
+     "bruto/bark/2.png",
+     "bruto/bark/3.png",
+     "bruto/bark/4.png",
+     "bruto/bark/5.png",
+     "bruto/bark/6.png",
+     "bruto/bark/7.png"
+    ]
+   },
+   "idle": {
+    "fps": 1,
+    "frames": [
+     "bruto/idle/0.png"
+    ]
+   }
+  }
+ },
  "mother_thin": [
   "mother_thin/mother_thin_0.png",
   "mother_thin/mother_thin_1.png",
@@ -3890,6 +3917,23 @@ window.SPRITES = {
   ]
  ],
  "mom_lying": "mom_lying/mom_lying.png",
+ "bg_grove": "bg_grove/bg_grove.png",
+ "spring_tulips": "spring_tulips/spring_tulips.png",
+ "spring_daffodils": "spring_daffodils/spring_daffodils.png",
+ "spring_bush": "spring_bush/spring_bush.png",
+ "spring_lupine": "spring_lupine/spring_lupine.png",
+ "spring_daisies": "spring_daisies/spring_daisies.png",
+ "spring_mushroom": "spring_mushroom/spring_mushroom.png",
+ "spring_rock": "spring_rock/spring_rock.png",
+ "spring_butterfly": "spring_butterfly/spring_butterfly.png",
+ "spring_fence": "spring_fence/spring_fence.png",
+ "spring_sapling": "spring_sapling/spring_sapling.png",
+ "spring_clover": "spring_clover/spring_clover.png",
+ "spring_sunflower": "spring_sunflower/spring_sunflower.png",
+ "spring_grass": "spring_grass/spring_grass.png",
+ "spring_stump": "spring_stump/spring_stump.png",
+ "spring_sign": "spring_sign/spring_sign.png",
+ "spring_birdhouse": "spring_birdhouse/spring_birdhouse.png",
  "interior_window": "interior_window/interior_window.png",
  "interior_window_box": [
   160,
@@ -3914,6 +3958,24 @@ window.SPRITES = {
   "wang_14": "tiles/wang_14.png",
   "wang_9": "tiles/wang_9.png",
   "wang_7": "tiles/wang_7.png"
+ },
+ "tiles_classic": {
+  "wang_13": "tiles_classic/wang_13.png",
+  "wang_10": "tiles_classic/wang_10.png",
+  "wang_4": "tiles_classic/wang_4.png",
+  "wang_12": "tiles_classic/wang_12.png",
+  "wang_6": "tiles_classic/wang_6.png",
+  "wang_8": "tiles_classic/wang_8.png",
+  "wang_0": "tiles_classic/wang_0.png",
+  "wang_1": "tiles_classic/wang_1.png",
+  "wang_11": "tiles_classic/wang_11.png",
+  "wang_3": "tiles_classic/wang_3.png",
+  "wang_2": "tiles_classic/wang_2.png",
+  "wang_5": "tiles_classic/wang_5.png",
+  "wang_15": "tiles_classic/wang_15.png",
+  "wang_14": "tiles_classic/wang_14.png",
+  "wang_9": "tiles_classic/wang_9.png",
+  "wang_7": "tiles_classic/wang_7.png"
  },
  "tiles_summer": {
   "wang_13": "tiles_summer/wang_13.png",
@@ -3970,3 +4032,4 @@ window.SPRITES = {
   "wang_7": "tiles_winter/wang_7.png"
  }
 };
+window.SPRITES_VERSION = '20261206030204';

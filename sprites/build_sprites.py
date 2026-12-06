@@ -202,8 +202,18 @@ for name, sd in SRC.get("frame_sets", {}).items():
 
 # ---- Imágenes sueltas (enemigos estáticos, fondo) ----
 for name, im_def in SRC.get("images", {}).items():
-    dest = os.path.join(HERE, "raw", name + ".png")
-    im = fetch(im_def["url"], dest)
+    if im_def.get("file"):  # imagen ya descargada (p. ej. arte HD de la prueba de concepto)
+        im = Image.open(os.path.join(HERE, im_def["file"])).convert("RGBA")
+    else:
+        dest = os.path.join(HERE, "raw", name + ".png")
+        im = fetch(im_def["url"], dest)
+    if im_def.get("fade_x"):  # bordes laterales que se desvanecen (capas de paralaje sueltas)
+        im = im.crop(im.getbbox()); px = im.load(); fx = im_def["fade_x"]
+        for x in range(min(fx, im.width // 2)):
+            k = (x + 1) / (fx + 1)
+            for y in range(im.height):
+                for xx in (x, im.width - 1 - x):
+                    r, g, b2, a2 = px[xx, y]; px[xx, y] = (r, g, b2, int(a2 * k))
     out = os.path.join(HERE, name, name + ".png")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     if im_def.get("palette_from"):
@@ -309,4 +319,7 @@ for key, ts in SRC.get("tilesets", {}).items():
 with open(os.path.join(HERE, "manifest.js"), "w", encoding="utf-8") as f:
     f.write("// Generado por build_sprites.py — no editar a mano\n")
     f.write("window.SPRITES = " + json.dumps(manifest, indent=1) + ";\n")
+    # versión de los sprites: el juego la añade a cada imagen para que el navegador no use copias viejas
+    import time
+    f.write("window.SPRITES_VERSION = '" + time.strftime("%Y%m%d%H%M%S") + "';\n")
 print("manifest.js listo")

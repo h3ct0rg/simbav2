@@ -44,7 +44,8 @@ resize();
 // ---------------- Assets ----------------
 const S = window.SPRITES || {};
 const BASE = window.SPRITES_BASE || '../sprites/';
-function img(p) { const i = new Image(); i.src = BASE + p; return i; }
+const SPRITE_V = window.SPRITES_VERSION ? '?v=' + window.SPRITES_VERSION : ''; // evita copias viejas en caché
+function img(p) { const i = new Image(); i.src = BASE + p + SPRITE_V; return i; }
 function ok(i) { return i && i.complete && i.naturalWidth > 0; }
 function loadSet(def) {
   if (!def) return null;
@@ -62,8 +63,9 @@ const A = {
   dog: loadSet(S.dog),
   bruto: loadSet(S.bruto),
   kitten: loadSet(S.kitten),
-  bat: imgOrNull(S.bat),
-  rat: imgOrNull(S.rat),
+  batSet: loadSet(S.bat), ratSet: loadSet(S.rat), // mundo 1 HD: enemigos animados
+  bgGrove: imgOrNull(S.bg_grove),
+  spring: Object.fromEntries(Object.keys(S).filter(k => k.startsWith('spring_')).map(k => [k.slice(7), img(S[k])])),
   motherThin: Array.isArray(S.mother_thin) ? S.mother_thin.map(img) : [], // de la más flaca a la menos
   bg: imgOrNull(S.bg),
   bgSummer: imgOrNull(S.bg_summer),
@@ -96,7 +98,18 @@ const A = {
 // Simba HD (prueba de concepto): sus frames tienen más resolución; se dibujan reducidos
 // para que en pantalla mida lo mismo que antes, pero con mucho más detalle.
 const HERO_SCALE = 0.72;
-if (A.hero) for (const k in A.hero.anims) for (const f of A.hero.anims[k].frames) f.drawScale = HERO_SCALE;
+A.bat = A.batSet && A.batSet.anims.fly.frames[0]; // (el menú usa un frame suelto)
+A.rat = A.ratSet && A.ratSet.anims.run.frames[0];
+// Mundo 1 HD: cada sprite nuevo tiene más resolución; se reduce para medir en pantalla lo de antes
+const HD_SCALE = { hero: HERO_SCALE, rat: 0.6, bat: 0.56, dog: 0.68, kitten: 0.48, mother: 0.64, mother_walk: 0.64, bruto: 1.22,
+  mother_thin: 0.64, mom_lying: 0.64, cave_door: 0.82, tree_door: 1.0 };
+const HD_SETS = { hero: A.hero, rat: A.ratSet, bat: A.batSet, dog: A.dog, kitten: A.kitten, mother: A.mother, mother_walk: A.motherWalk, bruto: A.bruto };
+for (const [k, set] of Object.entries(HD_SETS)) if (set) for (const a in set.anims) for (const f of set.anims[a].frames) f.drawScale = HD_SCALE[k];
+for (const f of A.motherThin) f.drawScale = HD_SCALE.mother_thin;
+if (A.momLying) A.momLying.drawScale = HD_SCALE.mom_lying;
+if (A.caveDoor) A.caveDoor.drawScale = HD_SCALE.cave_door;
+if (A.treeDoor) A.treeDoor.drawScale = HD_SCALE.tree_door;
+for (const k in A.spring) A.spring[k].drawScale = 0.62;
 
 // ---------------- Estaciones ----------------
 const AUTUMN_HORIZON = 200; // fila de la imagen de otoño donde la hierba toca la tierra
@@ -104,8 +117,8 @@ const WINTER_HORIZON = 194; // fila de la imagen de invierno donde la nieve del 
 // Fondo, terreno, agua y ambiente de cada mundo. `horizon` = fila de la imagen de fondo
 // donde la hierba toca la tierra (se alinea con el césped jugable).
 const SEASON_CFG = {
-  spring: { bg: () => A.bg, tiles: () => A.tiles, horizon: 214, water: false, ambient: 'petals',
-    sky: ['#5fd3f5', '#a8ecf7'] },
+  spring: { bg: () => A.bg, tiles: () => A.tiles, horizon: 366, water: false, ambient: 'petals',
+    sky: ['#5fd3f5', '#a8ecf7'], grove: true },
   summer: { bg: () => A.bgSummer, tiles: () => A.tilesSummer || A.tiles, horizon: 212, water: true, ambient: 'sparkles',
     sky: ['#6fe2f7', '#b8f2f7'], waterfall: { x0: 258, x1: 286, y0: 86, y1: 170 } },
   autumn: { bg: () => A.bgAutumn, tiles: () => A.tilesAutumn || A.tiles, horizon: AUTUMN_HORIZON, water: true, ambient: 'leaves',
@@ -1221,6 +1234,13 @@ function drawBackground(cx, groundY, season = 'spring') {
       if (cfg.waterfall) drawWaterfall(cfg.waterfall, xr, y0, s, wr, mirror);
     }
   }
+  if (cfg.grove && ok(A.bgGrove)) { // primavera HD: bosquecillos más cercanos, con más paralaje
+    const im = A.bgGrove, sc = 0.66, w = im.naturalWidth * sc, h = im.naturalHeight * sc, span = w + 260;
+    const px = cx * 0.45;
+    ctx.imageSmoothingEnabled = true;
+    for (let x = -(px % span) - span; x < VW + span; x += span) ctx.drawImage(im, Math.round(x), Math.round(groundY - h + 14), Math.ceil(w), Math.ceil(h));
+    ctx.imageSmoothingEnabled = false;
+  }
   if (cfg.village) { // invierno: estrellas que titilan, el trineo y el pueblo con sus luces
     drawStarsTwinkle();
     if (state !== 'menu') drawSleigh();
@@ -1453,7 +1473,7 @@ function drawOneup(o, cx, cy) {
 function drawDoor(d, cx, cy) {
   const im = d.style === 'tree' ? A.treeDoor : A.caveDoor;
   const x = d.x + TS / 2 - cx, y = d.y - cy + 4;
-  if (d.style !== 'tree' && ok(im)) {
+  if (d.style !== 'tree' && ok(im) && !im.drawScale) { // (la cueva HD ya trae su boca oscura)
     // el arco del sprite es hueco: se rellena con la oscuridad de la cueva
     const w = im.naturalWidth * 0.5, h = im.naturalHeight * 0.74;
     const g = ctx.createLinearGradient(0, y - h, 0, y);
@@ -1549,12 +1569,11 @@ function drawEnemy(e, cx, cy) {
     const w = anim(A.dog, 'walk');
     if (w && drawFrame(frameAt(w, e.animT), fx, fy, e.vx < 0, 1, sy, alpha)) return;
   } else if (e.type === 'rat') {
-    const bob = e.alive ? Math.abs(Math.sin(e.animT * 14)) * 2 : 0;
-    // El sprite de la rata mira a la izquierda: se espeja al ir a la derecha
-    if (drawFrame(A.rat, fx, fy - bob, e.vx > 0, 1, sy * (1 - bob * 0.02), alpha)) return;
+    const run = anim(A.ratSet, 'run'); // el sprite HD mira a la derecha
+    if (run && drawFrame(frameAt(run, e.animT), fx, fy, e.vx < 0, 1, sy, alpha)) return;
   } else if (e.type === 'bat') {
-    const flap = e.alive ? 1 + Math.sin(e.animT * 18) * 0.12 : 1;
-    if (drawFrame(A.bat, fx, fy, e.vx > 0, 1, sy * flap, alpha)) return;
+    const fly = anim(A.batSet, 'fly'); // aleteo animado; el sprite HD mira a la derecha
+    if (fly && drawFrame(frameAt(fly, e.animT), fx, fy, e.vx < 0, 1, sy, alpha)) return;
   } else if (e.type === 'bee') {
     const buzz = e.alive ? Math.sin(e.animT * 40) * 1 : 0; // zumbido
     if (drawFrame(A.bee, fx, fy + buzz, e.vx > 0, 1, sy, alpha)) return;
