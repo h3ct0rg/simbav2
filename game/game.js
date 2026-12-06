@@ -353,30 +353,56 @@ function musicTrack() { // qué pista debe sonar ahora
   if (season === 'winter') return ['4-1', '4-2'].includes(LV.id) ? 'winter12' : 'winter3';
   return season;
 }
+// Dos formas de sonar: por WebAudio (respeta el volumen también en iPhone) o directa con el <audio>
+// (cuando el juego se abre como archivo, file://, el navegador silencia las pistas que pasan por WebAudio).
+const TRACK_DIRECT = location.protocol === 'file:' || /[?&]audio=direct/.test(location.search); // (?audio=direct: para probarlo)
+function fakeParam() { // misma interfaz que un AudioParam, para el modo directo
+  return { value: 0, target: 0, setTargetAtTime(v) { this.target = v; }, setValueAtTime(v) { this.value = this.target = v; }, cancelScheduledValues() { } };
+}
 function makeTrackPlayer() {
   const el = new Audio(); el.loop = true; el.preload = 'auto';
-  const g = AC.createGain(); g.gain.value = 0;
-  try { AC.createMediaElementSource(el).connect(g).connect(musicBus); } catch (e) { return null; }
-  const p = { el, g, key: null };
+  const p = { el, key: null, silentT: 0 };
+  if (TRACK_DIRECT) { p.g = { gain: fakeParam() }; el.volume = 0; }
+  else {
+    p.g = AC.createGain(); p.g.gain.value = 0;
+    p.an = AC.createAnalyser(); p.an.fftSize = 512; p.buf = new Float32Array(512);
+    try { const src = AC.createMediaElementSource(el); src.connect(p.g).connect(musicBus); src.connect(p.an); } catch (e) { return null; }
+  }
   el.addEventListener('error', () => { if (p.key) TRACK.failed[p.key] = true; p.key = null; });
   return p;
 }
 function primeTracks() {
-  if (TRACK.players.length || !AC || !AC.createMediaElementSource) return;
+  if (TRACK.players.length || !AC || (!TRACK_DIRECT && !AC.createMediaElementSource)) return;
   for (let i = 0; i < 2; i++) { const p = makeTrackPlayer(); if (!p) return; TRACK.players.push(p); }
-  for (const p of TRACK.players) { const pr = p.el.play(); if (pr) pr.catch(() => { }); p.el.pause(); } // habilita ambos en el gesto
-  updateTracks();
+  // habilita ambos reproductores DENTRO del gesto del usuario (iOS/Safari lo exige por reproductor)
+  const first = TRACKS[musicTrack()] + '?v=' + (window.SPRITES_VERSION || 1);
+  for (const p of TRACK.players) { p.el.src = first; const pr = p.el.play(); if (pr) pr.catch(() => { }); }
+  TRACK.players[1].el.pause();
+  TRACK.players[0].key = musicTrack(); TRACK.cur = 0;
+  TRACK.players[0].g.gain.setTargetAtTime(TRACK_VOL[musicTrack()] || 0.75, AC.currentTime + 0.1, 0.4);
 }
-const trackPlaying = () => { const p = TRACK.players[TRACK.cur]; return !!(p && p.key && !TRACK.failed[p.key] && !p.el.paused); };
+const trackPlaying = () => { const p = TRACK.players[TRACK.cur]; return !TRACK.muted && !!(p && p.key && !TRACK.failed[p.key] && !p.el.paused); };
 function updateTracks() {
   if (!TRACK.players.length) return;
   const want = musicTrack(), now = AC.currentTime, cur = TRACK.players[TRACK.cur];
+  // vigilante: si la pista "suena" pero por WebAudio solo llegan ceros (bloqueo del navegador), vuelve el chiptune
+  if (!TRACK_DIRECT && cur.key && !cur.el.paused && cur.el.currentTime > 1 && !TRACK.muted) {
+    cur.an.getFloatTimeDomainData(cur.buf);
+    let pk = 0; for (const v of cur.buf) pk = Math.max(pk, Math.abs(v));
+    cur.silentT = pk < 1e-6 ? cur.silentT + 0.06 : 0;
+    if (cur.silentT > 3) { TRACK.muted = true; for (const p of TRACK.players) p.el.pause(); }
+  }
+  if (TRACK_DIRECT) { // volumen directo: Ajustes × pista × fundido
+    const master = Math.pow(SETTINGS.music / 100, 1.6) * 0.55 * (state === 'pause' ? 0.45 : 1);
+    for (const p of TRACK.players) { const gp = p.g.gain; gp.value += (gp.target - gp.value) * 0.12; p.el.volume = clamp(gp.value * master, 0, 1); }
+  }
+  if (TRACK.muted) return;
   if (cur.key === want || TRACK.failed[want]) { if (TRACK.failed[want] && cur.key) { cur.g.gain.setTargetAtTime(0, now, 0.2); cur.key = null; } return; }
   // fundido: la pista actual se apaga y la nueva entra en el otro reproductor
   if (cur.key) { cur.g.gain.cancelScheduledValues(now); cur.g.gain.setTargetAtTime(0, now, 0.35); const old = cur; setTimeout(() => { if (old !== TRACK.players[TRACK.cur]) old.el.pause(); }, 1800); }
   TRACK.cur = 1 - TRACK.cur;
   const nx = TRACK.players[TRACK.cur];
-  nx.key = want; nx.el.src = TRACKS[want] + '?v=' + (window.SPRITES_VERSION || 1); nx.el.currentTime = 0;
+  nx.key = want; nx.silentT = 0; nx.el.src = TRACKS[want] + '?v=' + (window.SPRITES_VERSION || 1); nx.el.currentTime = 0;
   nx.g.gain.cancelScheduledValues(now); nx.g.gain.setValueAtTime(0, now); nx.g.gain.setTargetAtTime(TRACK_VOL[want] || 0.75, now + 0.15, 0.4);
   const pr = nx.el.play(); if (pr) pr.catch(() => { });
 }
