@@ -193,27 +193,26 @@ function drawAchievement(t0) {
 }
 
 // ---------- 2) El final ----------
-// Coordenadas dentro de las imágenes generadas (house 150x139 recortada, interior 400x224)
+// Coordenadas dentro de las imágenes HD (house 130x140 recortada, interior 688x384)
 const HOUSE_SCALE = 1.7, HOUSE_X = 470, HOUSE_GROUND = 312;
-const HOUSE_DOOR = { x: 75, y: 128, w: 28, h: 50 }; // puerta: centro abajo, ancho y alto (en la imagen)
-const HOUSE_CHIMNEY = { x: 115, y: 6 };             // boca de la chimenea
+const HOUSE_DOOR = { x: 65, y: 130, w: 24, h: 45 }; // puerta: centro abajo, ancho y alto (en la imagen)
+const HOUSE_CHIMNEY = { x: 100, y: 22 };            // boca de la chimenea
 const HOUSE_BASE = 7;                               // px de nieve bajo la línea del suelo
 const houseRect = () => {
   const w = ok(A.house) ? A.house.naturalWidth : 150, h = ok(A.house) ? A.house.naturalHeight : 139;
   return { x: HOUSE_X - w / 2 * HOUSE_SCALE, y: HOUSE_GROUND - (h - HOUSE_BASE) * HOUSE_SCALE, w: w * HOUSE_SCALE, h: h * HOUSE_SCALE };
 };
 const INTERIOR = {
-  fire: { x: 74, y: 140, w: 42, h: 40 },     // hueco de la chimenea (fuego)
-  star: { x: 289, y: 22 },                   // estrella de la punta del árbol
-  tree: { x: 218, y: 18, w: 135, h: 165 },   // zona de las luces del árbol
-  window: { x: 168, y: 34, w: 74, h: 98 },   // ventana (nieve y la familia de lobos)
-  floor: 207,                                // altura del suelo
-  spot: 262,                                 // donde se echan, bajo el árbol
+  fire: { x: 124, y: 250, w: 76, h: 50 },    // hueco de la chimenea (fuego)
+  star: { x: 499, y: 37 },                   // estrella de la punta del árbol
+  tree: { x: 400, y: 40, w: 210, h: 260 },   // zona de las luces del árbol
+  floor: 360,                                // altura del suelo (sobre la alfombra)
+  spot: 330,                                 // donde se echan, en la alfombra junto al árbol
 };
 let ending = null;
 function startEnding() {
   state = 'ending'; ambient = [];
-  ending = { phase: 'outside', t: 0, simX: -40, momX: -116, enterK: 0, white: 0, credY: VH + 20, flakes: [], stats: undefined };
+  ending = { phase: 'outside', t: 0, total: 0, simX: -40, momX: -150, enterK: 0, white: 0, credY: VH + 20, flakes: [], stats: undefined, bars: 0 };
   SAVE.gameDone = true; writeSave(); // en esta partida el jefe final ya no se puede repetir
   const E = ending;
   fetchChoiceStats().then(s => { E.stats = s; }); // lo que eligieron los demás (se ve al final)
@@ -221,23 +220,31 @@ function startEnding() {
 }
 function endingPress() {
   if (!ending) return;
-  if (ending.phase === 'lie' && ending.t > 2) { ending.phase = 'credits'; ending.t = 0; }
+  if (ending.phase === 'lie' && ending.t > 2) { ending.phase = 'memories'; ending.t = 0; }
+  else if (ending.phase === 'memories' && ending.t > 1.5) { ending.phase = 'credits'; ending.t = 0; }
   else if (ending.phase === 'credits') ending.fast = true;
   else if (ending.phase === 'end' && ending.t > 0.8) { ending = null; openMap(levelNodeIndex(LV), levelNodeIndex(LV)); }
 }
 const houseDoorScreen = () => { const r = houseRect(); return { x: r.x + HOUSE_DOOR.x * HOUSE_SCALE, y: r.y + HOUSE_DOOR.y * HOUSE_SCALE }; };
 function updateEnding(dt) {
   const E = ending;
-  E.t += dt;
+  E.t += dt; E.total += dt;
+  E.bars = Math.min(1, E.bars + dt * 0.8); // franjas de cine
   // nieve suave en toda la escena
   if (E.flakes.length < 90) E.flakes.push({ x: Math.random() * VW, y: -6, vy: 14 + Math.random() * 26, ph: Math.random() * 6, s: Math.random() < 0.2 ? 3 : Math.random() < 0.5 ? 2 : 1 });
   for (const f of E.flakes) { f.y += f.vy * dt; f.ph += dt * 1.5; f.x += Math.sin(f.ph) * 10 * dt; }
   E.flakes = E.flakes.filter(f => f.y < VH + 6);
   const door = houseDoorScreen();
   if (E.phase === 'outside') {
-    E.simX = Math.min(door.x, E.simX + 85 * dt);
-    E.momX = Math.min(door.x, E.momX + 85 * dt);
-    if (E.simX >= door.x - 1 && E.momX >= door.x - 40) E.enterK = Math.min(1, E.enterK + dt * 1.6); // la puerta se abre
+    // caminan despacio hacia la casita; Simba se adelanta y se detiene a esperar a mamá
+    E.simX = Math.min(door.x - 54, E.simX + 70 * dt);
+    E.momX = Math.min(door.x - 118, E.momX + 70 * dt);
+    if (E.simX >= door.x - 54 && E.momX >= door.x - 118) { E.phase = 'reunite'; E.t = 0; }
+  } else if (E.phase === 'reunite') { // se miran, se acercan y se tocan la nariz: corazones
+    if (E.t < 3.4) E.momX = Math.min(door.x - 84, E.momX + 30 * dt); // mamá se acerca a Simba
+    if (E.t > 1.0 && !E.nose) { E.nose = true; SFX.grow(); for (let i = 0; i < 4; i++) E.hearts = (E.hearts || []).concat([{ x: E.simX - 22 + (Math.random() - 0.5) * 26, y: HOUSE_GROUND - 52, t: -i * 0.25, out: true }]); }
+    if (E.t > 1.4) E.enterK = Math.min(1, E.enterK + dt * 1.2); // la puerta se abre: luz cálida
+    if (E.t > 3.4) { E.simX = Math.min(door.x, E.simX + 70 * dt); E.momX = Math.min(door.x, E.momX + 70 * dt); }
     if (E.momX >= door.x - 1) { E.phase = 'zoom'; E.t = 0; SFX.door(); }
   } else if (E.phase === 'zoom') { // la cámara entra por la puerta: luz cálida que llena la pantalla
     E.white = clamp(E.t / 1.3, 0, 1);
@@ -249,21 +256,97 @@ function updateEnding(dt) {
     E.momX = Math.min(spot.mom, E.momX + 85 * dt);
     if (E.simX >= spot.sim && E.momX >= spot.mom && E.t > 1.5) { E.phase = 'lie'; E.t = 0; SFX.grow(); }
   } else if (E.phase === 'lie') {
-    if (Math.random() < dt * 1.2) E.heart = 1;
-    if (E.t > 7) { E.phase = 'credits'; E.t = 0; }
+    if (Math.random() < dt * 0.8) E.heart = 1;
+    if (E.t > 11) { E.phase = 'memories'; E.t = 0; }
+  } else if (E.phase === 'memories') { // recuerdos del viaje, uno por estación
+    if (E.t > MEMORY_TIME * memoryList().length + 2.5) { E.phase = 'credits'; E.t = 0; }
   } else if (E.phase === 'credits') {
     E.credY -= dt * (E.fast ? 120 : 26);
     if (E.credY < -creditLines().length * 18 - 20) { E.phase = 'end'; E.t = 0; }
   }
-  if (E.heart) { E.heart = 0; E.hearts = (E.hearts || []).concat([{ x: endSpot().sim + 10 + Math.random() * 40, y: INTERIOR_FLOOR() - 40, t: 0 }]); }
+  if (E.heart) { E.heart = 0; E.hearts = (E.hearts || []).concat([{ x: endSpot().x + (Math.random() - 0.5) * 50, y: INTERIOR_FLOOR() - 70, t: 0 }]); }
   for (const h of E.hearts || []) h.t += dt;
-  if (E.hearts) E.hearts = E.hearts.filter(h => h.t < 2);
+  if (E.hearts) E.hearts = E.hearts.filter(h => h.t < 2.4);
 }
-const INTERIOR_SCALE = () => Math.max(VW / 400, VH / 224);
-const INTERIOR_OX = () => Math.round((VW - 400 * INTERIOR_SCALE()) / 2);
-const INTERIOR_OY = () => Math.round((VH - 224 * INTERIOR_SCALE()) / 2);
+const INT_W = () => (ok(A.interior) ? A.interior.naturalWidth : 688), INT_H = () => (ok(A.interior) ? A.interior.naturalHeight : 384);
+const INTERIOR_SCALE = () => Math.max(VW / INT_W(), VH / INT_H());
+const INTERIOR_OX = () => Math.round((VW - INT_W() * INTERIOR_SCALE()) / 2);
+const INTERIOR_OY = () => Math.round((VH - INT_H() * INTERIOR_SCALE()) / 2);
 const INTERIOR_FLOOR = () => INTERIOR_OY() + INTERIOR.floor * INTERIOR_SCALE();
-const endSpot = () => { const sc = INTERIOR_SCALE(), x = INTERIOR_OX() + INTERIOR.spot * sc; return { sim: x - 34, mom: x + 30 }; };
+const endSpot = () => { const sc = INTERIOR_SCALE(), x = INTERIOR_OX() + INTERIOR.spot * sc; return { x, sim: x - 30, mom: x + 26 }; };
+
+// ---- Narración (frases cortas que aparecen y se desvanecen en la franja de abajo) ----
+const NARRATION = {
+  es: { outside: 'Después de cruzar cuatro estaciones...', reunite: '...Simba y mamá por fin estaban juntos.',
+    lie1: 'Afuera nevaba. Adentro, todo era calor.', lie2: 'Y esa noche, Simba durmió sin miedo, junto a mamá.',
+    memories: 'Recuerdos del viaje', wolves: 'Nuevos amigos',
+    seasons: ['Primavera', 'Verano', 'Otoño', 'Invierno'] },
+  en: { outside: 'After crossing four seasons...', reunite: '...Simba and Mom were finally together.',
+    lie1: 'Outside it snowed. Inside, all was warm.', lie2: 'And that night, Simba slept without fear, next to Mom.',
+    memories: 'Memories of the journey', wolves: 'New friends',
+    seasons: ['Spring', 'Summer', 'Autumn', 'Winter'] },
+};
+const nar = k => (NARRATION[SETTINGS.lang] || NARRATION.es)[k];
+function narrationLine(E) {
+  if (E.phase === 'outside') return [nar('outside'), E.t, 99];
+  if (E.phase === 'reunite') return [nar('reunite'), E.t, 99];
+  if (E.phase === 'lie') return E.t < 5.2 ? [nar('lie1'), E.t - 0.8, 5.2 - E.t] : [nar('lie2'), E.t - 5.6, 11 - E.t];
+  return null;
+}
+function drawNarration(E) {
+  const n = narrationLine(E);
+  if (!n) return;
+  const [str, tin, tout] = n, a = clamp(Math.min(tin * 1.2, tout * 1.5), 0, 1);
+  if (a <= 0) return;
+  ctx.globalAlpha = a;
+  text(str, VW / 2, VH - 17, 8, '#fff3d6');
+  ctx.globalAlpha = 1;
+}
+function drawCinemaBars(E) { // franjas negras arriba y abajo, como en el cine
+  const h = Math.round(30 * E.bars);
+  ctx.fillStyle = '#05040a'; ctx.fillRect(0, 0, VW, h); ctx.fillRect(0, VH - h, VW, h);
+}
+// ---- Recuerdos: una foto de cada estación (y de los lobos, si Simba fue generoso) ----
+const MEMORY_TIME = 1.9;
+function memoryList() {
+  const seasons = nar('seasons'), out = [A.bg, A.bgSummer, A.bgAutumn, A.bgWinter].map((im, i) => ({ im, cap: seasons[i] }));
+  if (SAVE.wolfFed) out.push({ wolves: true, cap: nar('wolves') });
+  return out;
+}
+function drawMemories(E) {
+  ctx.fillStyle = `rgba(12,8,20,${clamp(E.t / 1.2, 0, 0.72)})`; ctx.fillRect(0, 0, VW, VH);
+  const list = memoryList(), n = list.length, fw = 120, fh = 84;
+  ctx.globalAlpha = clamp(E.t * 1.5, 0, 1);
+  text(nar('memories'), VW / 2, 46, 12, '#ffb3d1');
+  ctx.globalAlpha = 1;
+  list.forEach((m, i) => {
+    const t0 = 0.6 + i * MEMORY_TIME, k = clamp((E.t - t0) / 0.6, 0, 1);
+    if (k <= 0) return;
+    const col = i % 3, row = Math.floor(i / 3), perRow = Math.min(3, n - row * 3);
+    const cx = VW / 2 + (col - (perRow - 1) / 2) * 164, cy = 112 + row * 122;
+    const rot = ((i * 37) % 7 - 3) * 0.025, drop = (1 - k) * -30;
+    ctx.save(); ctx.translate(cx, cy + drop); ctx.rotate(rot); ctx.globalAlpha = k;
+    ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.fillRect(-fw / 2 - 6 + 4, -fh / 2 - 6 + 5, fw + 12, fh + 30); // sombra
+    ctx.fillStyle = '#f7f2e8'; ctx.fillRect(-fw / 2 - 6, -fh / 2 - 6, fw + 12, fh + 30);       // marco de foto
+    if (m.wolves) {
+      ctx.fillStyle = '#26304f'; ctx.fillRect(-fw / 2, -fh / 2, fw, fh);
+      const w = anim(A.wolf, 'idle'), c = anim(A.cub, 'idle');
+      ctx.save(); ctx.beginPath(); ctx.rect(-fw / 2, -fh / 2, fw, fh); ctx.clip();
+      if (w) drawFrame(w.frames[0], 8, fh / 2 - 4, true, 0.62, 0.62);
+      if (c) { drawFrame(c.frames[0], -34, fh / 2 - 4, false, 0.8, 0.8); drawFrame(c.frames[0], 46, fh / 2 - 4, true, 0.7, 0.7); }
+      ctx.restore();
+    } else if (ok(m.im)) {
+      const s = fh / m.im.naturalHeight, sw = fw / s; // recorte centrado de la estación
+      ctx.imageSmoothingEnabled = true;
+      ctx.drawImage(m.im, (m.im.naturalWidth - sw) / 2, 0, sw, m.im.naturalHeight, -fw / 2, -fh / 2, fw, fh);
+      ctx.imageSmoothingEnabled = false;
+    }
+    ctx.font = 'bold 8px "Press Start 2P", monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#4a3a5a'; ctx.fillText(m.cap, 0, fh / 2 + 12);
+    ctx.restore();
+  });
+  ctx.globalAlpha = 1;
+}
 
 function creditLines() {
   const es = SETTINGS.lang !== 'en';
@@ -285,11 +368,14 @@ function creditLines() {
 function drawEnding() {
   const E = ending;
   if (!E) return;
-  if (E.phase === 'outside' || E.phase === 'zoom') drawEndOutside(E);
+  const out = E.phase === 'outside' || E.phase === 'reunite' || E.phase === 'zoom';
+  if (out) drawEndOutside(E);
   else drawEndInside(E);
-  for (const f of E.flakes) if (E.phase === 'outside' || E.phase === 'zoom') { ctx.fillStyle = 'rgba(255,255,255,0.85)'; ctx.fillRect(Math.round(f.x), Math.round(f.y), f.s, f.s); }
+  for (const f of E.flakes) if (out) { ctx.fillStyle = 'rgba(255,255,255,0.85)'; ctx.fillRect(Math.round(f.x), Math.round(f.y), f.s, f.s); }
   if (E.white > 0) { ctx.fillStyle = `rgba(255,236,190,${E.white})`; ctx.fillRect(0, 0, VW, VH); }
+  if (E.phase === 'memories') drawMemories(E);
   if (E.phase === 'credits' || E.phase === 'end') drawCredits(E);
+  else { drawCinemaBars(E); drawNarration(E); }
 }
 function drawEndOutside(E) {
   const door = houseDoorScreen();
@@ -339,11 +425,14 @@ function drawEndOutside(E) {
   }
   // Simba y mamá corriendo hacia la casa
   const fade = x => clamp((door.x - x) / 30, 0, 1); // al cruzar la puerta se desvanecen
-  drawEndMom(E.momX, HOUSE_GROUND + 2, 'run', fade(E.momX) * (E.phase === 'zoom' ? 0 : 1));
-  drawEndSimba(E.simX, HOUSE_GROUND + 2, 'run', fade(E.simX) * (E.phase === 'zoom' ? 0 : 1));
+  const waiting = E.phase === 'reunite' && E.t < 3.4;
+  const momWalks = E.phase !== 'reunite' || E.t < 1.0 || E.t >= 3.4;
+  drawEndMom(E.momX, HOUSE_GROUND + 2, momWalks ? 'run' : 'idle', fade(E.momX) * (E.phase === 'zoom' ? 0 : 1));
+  drawEndSimba(E.simX, HOUSE_GROUND + 2, waiting ? 'idle' : 'run', fade(E.simX) * (E.phase === 'zoom' ? 0 : 1), waiting); // Simba se da la vuelta a esperarla
+  for (const h of E.hearts || []) if (h.out && h.t > 0) { ctx.globalAlpha = clamp(1 - h.t / 2.4, 0, 1); drawHeart(h.x, h.y - h.t * 22, 1.4, '#ff6b9a'); ctx.globalAlpha = 1; }
   ctx.restore();
 }
-function drawEndSimba(x, y, mode, alpha = 1) {
+function drawEndSimba(x, y, mode, alpha = 1, flip = false) {
   if (alpha <= 0.01) return;
   const run = anim(A.hero, 'run'), lying = anim(A.hero, 'lying'), idle = anim(A.hero, 'idle');
   groundShadow(x, y - 2, 20);
@@ -352,7 +441,7 @@ function drawEndSimba(x, y, mode, alpha = 1) {
     return;
   }
   const f = mode === 'run' && run ? frameAt(run, menuT, 9) : mode === 'lie' && lying ? frameAt(lying, menuT, 5) : idle && frameAt(idle, menuT);
-  drawFrame(f, x, y, false, 1, 1, alpha);
+  drawFrame(f, x, y, flip, 1, 1, alpha);
 }
 function drawEndMom(x, y, mode, alpha = 1) {
   if (alpha <= 0.01) return;
@@ -367,7 +456,12 @@ function drawEndInside(E) {
   const sc = INTERIOR_SCALE(), ox = INTERIOR_OX(), oy = INTERIOR_OY();
   const I = INTERIOR, X = v => ox + v * sc, Y = v => oy + v * sc;
   ctx.fillStyle = '#2a1408'; ctx.fillRect(0, 0, VW, VH);
-  if (ok(A.interior)) ctx.drawImage(A.interior, ox, oy, Math.ceil(400 * sc), Math.ceil(224 * sc));
+  ctx.save();
+  if (E.phase === 'lie' || E.phase === 'memories') { // la cámara se acerca despacio a los dos
+    const u = E.phase === 'memories' ? 1 : clamp(E.t / 10, 0, 1), z = 1 + (u * u * (3 - 2 * u)) * 0.45, fx = endSpot().x, fy = INTERIOR_FLOOR() - 30;
+    ctx.translate(lerp(VW / 2, VW / 2, u), lerp(VH / 2, VH / 2 + 30, u)); ctx.scale(z, z); ctx.translate(-lerp(VW / 2, fx, u), -lerp(VH / 2, fy, u));
+  }
+  if (ok(A.interior)) { ctx.imageSmoothingEnabled = true; ctx.drawImage(A.interior, ox, oy, Math.ceil(INT_W() * sc), Math.ceil(INT_H() * sc)); ctx.imageSmoothingEnabled = false; }
   // nieve tras la ventana (y la familia de lobos, si Simba fue generoso)
   drawWindowView(X, Y, sc);
   // luz cálida del fuego (parpadea) y llamas
@@ -387,19 +481,30 @@ function drawEndInside(E) {
   ctx.strokeStyle = `rgba(255,240,170,${0.35 + Math.sin(menuT * 3) * 0.15})`; ctx.lineWidth = 1.5;
   for (let i = 0; i < 8; i++) { const a = menuT * 0.6 + i * Math.PI / 4, r = 14 + (i % 2) * 10; ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx + Math.cos(a) * r, sy + Math.sin(a) * r); ctx.stroke(); }
   ctx.restore();
-  // Simba y mamá
-  const floor = INTERIOR_FLOOR(), lying = E.phase !== 'inside';
-  drawEndMom(E.momX, floor, lying ? 'lie' : 'run');
-  drawEndSimba(E.simX, floor, lying ? 'lie' : 'run');
-  if (lying) {
-    for (const h of E.hearts || []) { ctx.globalAlpha = 1 - h.t / 2; drawHeart(h.x, h.y - h.t * 24, 1.3, '#ff6b9a'); ctx.globalAlpha = 1; }
+  // Simba y mamá: entran caminando y se acurrucan juntos (mamá rodea a Simba con la cola)
+  const floor = INTERIOR_FLOOR(), lying = E.phase !== 'inside', spot = endSpot();
+  if (!lying) { drawEndMom(E.momX, floor, 'run'); drawEndSimba(E.simX, floor, 'run'); }
+  else {
+    const k = E.phase === 'lie' ? clamp(E.t / 1.2, 0, 1) : 1;
+    groundShadow(spot.x, floor - 2, 46);
+    if (ok(A.cuddle)) drawFrame(A.cuddle, spot.x, floor + 4, false, 1, 1 + Math.sin(menuT * 1.6) * 0.012, k); // respiran despacio
+    else { drawEndMom(E.momX, floor, 'lie'); drawEndSimba(E.simX, floor, 'lie'); }
+    for (const h of E.hearts || []) if (!h.out) { ctx.globalAlpha = clamp(1 - h.t / 2.4, 0, 1); drawHeart(h.x, h.y - h.t * 20, 1.2, '#ff6b9a'); ctx.globalAlpha = 1; }
     for (let i = 0; i < 3; i++) { // z z z
-      const u = (menuT * 0.4 + i / 3) % 1;
-      ctx.globalAlpha = Math.sin(u * Math.PI);
-      text('z', E.momX + 26 + u * 22, floor - 56 - u * 30, 7 + i * 2, '#e8ecff');
+      const u = (menuT * 0.35 + i / 3) % 1;
+      ctx.globalAlpha = Math.sin(u * Math.PI) * k;
+      text('z', spot.x + 34 + u * 20, floor - 70 - u * 28, 6 + i * 2, '#e8ecff');
       ctx.globalAlpha = 1;
     }
-    if (E.phase === 'lie') { ctx.globalAlpha = clamp(E.t - 0.5, 0, 1); text(t('end_home'), VW / 2, 34, 14, '#fff3b0'); ctx.globalAlpha = 1; }
+  }
+  ctx.restore();
+  // luz cálida y viñeta: el resto de la sala se oscurece suavemente alrededor de ellos
+  if (lying) {
+    const k = E.phase === 'memories' ? 1 : clamp(E.t / 6, 0, 1), fl = 1 + Math.sin(menuT * 9) * 0.03;
+    const v = ctx.createRadialGradient(VW / 2, VH / 2 + 30, 80, VW / 2, VH / 2 + 30, 360);
+    v.addColorStop(0, 'rgba(40,16,6,0)'); v.addColorStop(1, `rgba(20,8,4,${0.55 * k * fl})`);
+    ctx.fillStyle = v; ctx.fillRect(0, 0, VW, VH);
+    if (E.phase === 'lie') { ctx.globalAlpha = clamp(E.t - 0.4, 0, 1) * clamp((5 - E.t) * 0.8, 0, 1); text(t('end_home'), VW / 2, 52, 14, '#fff3b0'); ctx.globalAlpha = 1; }
   }
 }
 function drawFlames(x, y, w, h) {
@@ -439,7 +544,7 @@ function drawOutside(im, x, feetY, sc) { // dibuja anclado por los pies
   ctx.imageSmoothingEnabled = false;
   return { top: feetY - h, h };
 }
-const WINDOW_GLASS = { x: 165, y: 31, w: 75, h: 100 }; // vidrio de la ventana del salón (en la imagen)
+const WINDOW_GLASS = { x: 282, y: 50, w: 131, h: 166 }; // vidrio de la ventana del salón HD (en la imagen)
 function drawWindowView(X, Y, sc) {
   const g = WINDOW_GLASS;
   ctx.save(); ctx.beginPath(); ctx.rect(X(g.x), Y(g.y), g.w * sc, g.h * sc); ctx.clip();
@@ -451,10 +556,10 @@ function drawWindowView(X, Y, sc) {
   if (SAVE.wolfFed) {
     const wolf = anim(A.wolf, 'front'), cub = anim(A.cub, 'front');
     const fog = [];
-    if (wolf) { const r = drawOutside(wolf.frames[0], X(182), Y(133) + Math.sin(menuT * 1.2) * 1, 0.62); if (r) fog.push([X(182), r.top + r.h * 0.3]); }
-    if (cub) [[216, 0], [232, 1.7]].forEach(([cx, ph]) => {
-      const bob = Math.max(0, Math.sin(menuT * 1.8 + ph)) * 5; // se asoman y se esconden
-      const r = drawOutside(cub.frames[0], X(cx), Y(131) - bob, 0.8);
+    if (wolf) { const r = drawOutside(wolf.frames[0], X(318), Y(214) + Math.sin(menuT * 1.2) * 1, 0.95); if (r) fog.push([X(318), r.top + r.h * 0.3]); }
+    if (cub) [[372, 0], [398, 1.7]].forEach(([cx, ph]) => {
+      const bob = Math.max(0, Math.sin(menuT * 1.8 + ph)) * 6; // se asoman y se esconden
+      const r = drawOutside(cub.frames[0], X(cx), Y(212) - bob, 1.15);
       if (r) fog.push([X(cx), r.top + r.h * 0.42]);
     });
     for (const [i, [fx, fy]] of fog.entries()) { // vaho en el vidrio

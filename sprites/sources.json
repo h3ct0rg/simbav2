@@ -1,57 +1,6 @@
 {
  "owner_base": "https://backblaze.pixellab.ai/file/pixellab-characters/a3105ed2-7608-4e57-832f-3042d4343a87",
- "characters": {
-  "wolf": {
-   "owner_base": "https://backblaze.pixellab.ai/file/pixellab-characters/fc23e9ec-b616-4bfb-b968-596ce2715043",
-   "id": "93175400-2f9f-4ee3-a97e-9c0f6defca49",
-   "anims": {
-    "idle": {
-     "rotation": "east"
-    },
-    "run": {
-     "anim_id": "902cb04a-d550-4b00-806b-30ddce9779f1",
-     "count": 6,
-     "fps": 14,
-     "align_feet": false
-    },
-    "howl": {
-     "anim_id": "8ab7587a-c71b-4bf6-a16f-00aea2120b92",
-     "count": 6,
-     "fps": 7,
-     "align_feet": true
-    },
-    "sad": {
-     "anim_id": "f670ffa5-6877-4aa3-a4d1-23705c003822",
-     "count": 4,
-     "fps": 5,
-     "align_feet": true
-    },
-    "front": {
-     "rotation": "south"
-    }
-   },
-   "outline": "#2b2440"
-  },
-  "cub": {
-   "owner_base": "https://backblaze.pixellab.ai/file/pixellab-characters/fc23e9ec-b616-4bfb-b968-596ce2715043",
-   "id": "76745694-597f-484c-97e0-6c95c5e50332",
-   "outline": "#2b2440",
-   "anims": {
-    "idle": {
-     "rotation": "east"
-    },
-    "run": {
-     "anim_id": "6d5445b6-cea8-4ce3-8320-fce2cb1efc31",
-     "count": 6,
-     "fps": 12,
-     "align_feet": false
-    },
-    "front": {
-     "rotation": "south"
-    }
-   }
-  }
- },
+ "characters": {},
  "images": {
   "mother_thin": {
    "file": "raw/w1hd/mother_thin.png",
@@ -89,31 +38,21 @@
    "file": "raw/w2hd/log.png"
   },
   "bg_autumn": {
-   "url": "https://api.pixellab.ai/mcp/images/f4216667-ee7e-4c0b-9a8c-f89c9978d032/download",
+   "file": "raw/w3hd/bg_autumn.png",
    "crop": false
   },
-  "squirrel": {
-   "url": "https://api.pixellab.ai/mcp/images/c790aae9-e52f-4444-af00-506ce5abbe17/download"
-  },
-  "boar": {
-   "url": "https://api.pixellab.ai/mcp/images/f9e27861-7ea6-4549-9709-a1708676e496/download"
-  },
-  "hedgehog": {
-   "url": "https://api.pixellab.ai/mcp/images/0f847348-64b6-4eae-bf10-27154939807f/download"
-  },
   "leaf_raft": {
-   "url": "https://api.pixellab.ai/mcp/images/da633eb6-31c5-40d0-b5b3-4830f958eaa8/download"
+   "file": "raw/w3hd/leaf_raft.png"
   },
   "boss_squirrel": {
-   "url": "https://api.pixellab.ai/mcp/images/eec15ccd-50c9-4b37-ae7f-7c17330271d8/download"
+   "file": "raw/w3hd/boss_squirrel.png"
   },
   "bg_winter": {
-   "url": "https://api.pixellab.ai/mcp/images/b7b56a95-3e3b-41bb-9959-97773e82a0b6/download",
+   "file": "raw/w4hd/bg_winter.png",
    "crop": false
   },
   "village": {
-   "url": "https://api.pixellab.ai/mcp/images/651ac7ee-bfe6-416a-a924-6683b047f5e8/download",
-   "key_bg": true,
+   "file": "raw/w4hd/village.png",
    "lights": [
     "color",
     "warm"
@@ -141,26 +80,26 @@
    "url": "https://api.pixellab.ai/mcp/images/ebaeb4f9-82c2-47fa-8f65-9152b3c98474/download"
   },
   "sleigh": {
-   "url": "https://api.pixellab.ai/mcp/images/a996a933-d5fd-4895-b6a3-88e65918f16b/download"
+   "file": "raw/w4hd/sleigh.png"
   },
   "snowman": {
-   "url": "https://api.pixellab.ai/mcp/images/dec34330-27e4-4325-8975-d044782b3953/download"
+   "file": "raw/w4hd/snowman.png"
   },
   "penguin": {
-   "url": "https://api.pixellab.ai/mcp/images/d704399a-e8ab-40b0-b2af-a74485de3c70/download"
+   "file": "raw/w4hd/penguin.png"
   },
   "elf": {
-   "url": "https://api.pixellab.ai/mcp/images/f31a4368-6bfc-4b8a-b34c-42c5cf6d11aa/download"
+   "file": "raw/w4hd/elf.png"
   },
   "house": {
-   "url": "https://api.pixellab.ai/mcp/images/90e798e5-3d31-4ce4-b0fa-55ce48889bc4/download",
+   "file": "raw/w4hd/house.png",
    "lights": [
     "color",
     "warm"
    ]
   },
   "interior": {
-   "url": "https://api.pixellab.ai/mcp/images/147d9b2a-8c09-418e-95c6-2b488d064d01/download",
+   "file": "raw/w4hd/interior.png",
    "crop": false,
    "lights": [
     "color"
@@ -272,6 +211,109 @@
   },
   "summer_lifebuoy": {
    "file": "raw/w2hd/summer/lifebuoy.png"
+  },
+  "bg_grove_autumn": {
+   "file": "raw/w3hd/bg_grove_autumn.png",
+   "fade_x": 28
+  },
+  "autumn_pumpkin": {
+   "file": "raw/w3hd/autumn/pumpkin.png"
+  },
+  "autumn_leafpile": {
+   "file": "raw/w3hd/autumn/leafpile.png"
+  },
+  "autumn_mushrooms": {
+   "file": "raw/w3hd/autumn/mushrooms.png"
+  },
+  "autumn_maple": {
+   "file": "raw/w3hd/autumn/maple.png"
+  },
+  "autumn_acorns": {
+   "file": "raw/w3hd/autumn/acorns.png"
+  },
+  "autumn_scarecrow": {
+   "file": "raw/w3hd/autumn/scarecrow.png"
+  },
+  "autumn_hay": {
+   "file": "raw/w3hd/autumn/hay.png"
+  },
+  "autumn_log": {
+   "file": "raw/w3hd/autumn/log.png"
+  },
+  "autumn_wheat": {
+   "file": "raw/w3hd/autumn/wheat.png"
+  },
+  "autumn_berries": {
+   "file": "raw/w3hd/autumn/berries.png"
+  },
+  "autumn_apples": {
+   "file": "raw/w3hd/autumn/apples.png"
+  },
+  "autumn_lantern": {
+   "file": "raw/w3hd/autumn/lantern.png"
+  },
+  "autumn_orangebush": {
+   "file": "raw/w3hd/autumn/orangebush.png"
+  },
+  "autumn_pinecones": {
+   "file": "raw/w3hd/autumn/pinecones.png"
+  },
+  "autumn_wheelbarrow": {
+   "file": "raw/w3hd/autumn/wheelbarrow.png"
+  },
+  "autumn_drygrass": {
+   "file": "raw/w3hd/autumn/drygrass.png"
+  },
+  "cuddle": {
+   "file": "raw/w4hd/cuddle.png"
+  },
+  "winter_tree": {
+   "file": "raw/w4hd/winter/tree.png"
+  },
+  "winter_candy": {
+   "file": "raw/w4hd/winter/candy.png"
+  },
+  "winter_gifts": {
+   "file": "raw/w4hd/winter/gifts.png"
+  },
+  "winter_lamp": {
+   "file": "raw/w4hd/winter/lamp.png"
+  },
+  "winter_pine": {
+   "file": "raw/w4hd/winter/pine.png"
+  },
+  "winter_snowman": {
+   "file": "raw/w4hd/winter/snowman.png"
+  },
+  "winter_sled": {
+   "file": "raw/w4hd/winter/sled.png"
+  },
+  "winter_bench": {
+   "file": "raw/w4hd/winter/bench.png"
+  },
+  "winter_wreath": {
+   "file": "raw/w4hd/winter/wreath.png"
+  },
+  "winter_lantern": {
+   "file": "raw/w4hd/winter/lantern.png"
+  },
+  "winter_frostbush": {
+   "file": "raw/w4hd/winter/frostbush.png"
+  },
+  "winter_firewood": {
+   "file": "raw/w4hd/winter/firewood.png"
+  },
+  "winter_gingerbread": {
+   "file": "raw/w4hd/winter/gingerbread.png"
+  },
+  "winter_mailbox": {
+   "file": "raw/w4hd/winter/mailbox.png"
+  },
+  "winter_rock": {
+   "file": "raw/w4hd/winter/rock.png"
+  },
+  "winter_nutcracker": {
+   "file": "raw/w4hd/winter/nutcracker.png"
   }
  },
  "tilesets": {
@@ -289,13 +331,13 @@
    "meta": "raw/tileset_summer_hd_meta.json"
   },
   "tiles_autumn": {
-   "recolor_from": "tiles_classic",
-   "note": "el tileset generado (raw/tileset_autumn.png) salió con fondo opaco y ladrillos; se recolorea el de primavera"
+   "image": "raw/tileset_autumn_hd.png",
+   "meta": "raw/tileset_autumn_hd_meta.json"
   },
   "tiles_winter": {
    "recolor_from": "tiles_classic",
    "style": "winter",
-   "note": "el tileset generado (raw/tileset_winter.png) salió como ladrillos de hielo muy llamativos; se recolorea el de primavera (nieve sobre tierra helada)"
+   "note": "el tileset pro de invierno salió como ladrillos de hielo saturados; se mantiene el recoloreado (nieve sobre tierra helada)"
   }
  },
  "frame_sets": {
@@ -328,75 +370,78 @@
    }
   },
   "boss_squirrel_eat": {
-   "source": "animate_image 8ebc52dd-d1a6-4515-b17d-27872c6f4986 sobre la imagen de Doña Bellota",
+   "source": "POC w3 HD",
    "anims": {
     "eat": {
      "files": [
-      "raw/squirrel_eat/1.png",
-      "raw/squirrel_eat/2.png",
-      "raw/squirrel_eat/3.png",
-      "raw/squirrel_eat/4.png",
-      "raw/squirrel_eat/5.png",
-      "raw/squirrel_eat/6.png",
-      "raw/squirrel_eat/7.png",
-      "raw/squirrel_eat/8.png"
+      "raw/w3hd/bellota_eat/0.png",
+      "raw/w3hd/bellota_eat/1.png",
+      "raw/w3hd/bellota_eat/2.png",
+      "raw/w3hd/bellota_eat/3.png",
+      "raw/w3hd/bellota_eat/4.png",
+      "raw/w3hd/bellota_eat/5.png",
+      "raw/w3hd/bellota_eat/6.png",
+      "raw/w3hd/bellota_eat/7.png"
      ],
      "fps": 6
     }
    }
   },
   "sleigh_fly": {
-   "source": "animate_image d9bb6f75-ffcc-4a00-92d2-d5171f5071ed",
+   "source": "POC w4 HD",
    "anims": {
     "fly": {
      "files": [
-      "raw/sleigh_fly/0.png",
-      "raw/sleigh_fly/1.png",
-      "raw/sleigh_fly/2.png",
-      "raw/sleigh_fly/3.png",
-      "raw/sleigh_fly/4.png",
-      "raw/sleigh_fly/5.png",
-      "raw/sleigh_fly/6.png",
-      "raw/sleigh_fly/7.png",
-      "raw/sleigh_fly/8.png"
+      "raw/w4hd/sleigh_fly/0.png",
+      "raw/w4hd/sleigh_fly/1.png",
+      "raw/w4hd/sleigh_fly/2.png",
+      "raw/w4hd/sleigh_fly/3.png",
+      "raw/w4hd/sleigh_fly/4.png",
+      "raw/w4hd/sleigh_fly/5.png",
+      "raw/w4hd/sleigh_fly/6.png",
+      "raw/w4hd/sleigh_fly/7.png"
      ],
      "fps": 10
     }
    }
   },
   "snowman_throw": {
-   "source": "animate_image b7c27d85-e223-4b04-8e7f-eb1656dc9fb9",
+   "source": "POC w4 HD",
    "anims": {
     "idle": {
      "files": [
-      "raw/snowman_throw/0.png"
+      "raw/w4hd/snowman_idle/0.png"
      ]
     },
     "throw": {
      "files": [
-      "raw/snowman_throw/1.png",
-      "raw/snowman_throw/2.png",
-      "raw/snowman_throw/3.png",
-      "raw/snowman_throw/4.png",
-      "raw/snowman_throw/5.png",
-      "raw/snowman_throw/6.png"
+      "raw/w4hd/snowman_throw/0.png",
+      "raw/w4hd/snowman_throw/1.png",
+      "raw/w4hd/snowman_throw/2.png",
+      "raw/w4hd/snowman_throw/3.png",
+      "raw/w4hd/snowman_throw/4.png",
+      "raw/w4hd/snowman_throw/5.png",
+      "raw/w4hd/snowman_throw/6.png",
+      "raw/w4hd/snowman_throw/7.png"
      ],
-     "fps": 12
+     "fps": 14
     }
    }
   },
   "elf_wave": {
-   "source": "animate_image fb576ad0-e5cc-425e-b157-cdc7793f5b80",
+   "source": "POC w4 HD",
    "anims": {
     "wave": {
      "files": [
-      "raw/elf_wave/0.png",
-      "raw/elf_wave/1.png",
-      "raw/elf_wave/2.png",
-      "raw/elf_wave/3.png",
-      "raw/elf_wave/4.png",
-      "raw/elf_wave/5.png",
-      "raw/elf_wave/6.png"
+      "raw/w4hd/elf_wave/0.png",
+      "raw/w4hd/elf_wave/1.png",
+      "raw/w4hd/elf_wave/2.png",
+      "raw/w4hd/elf_wave/3.png",
+      "raw/w4hd/elf_wave/4.png",
+      "raw/w4hd/elf_wave/5.png",
+      "raw/w4hd/elf_wave/6.png",
+      "raw/w4hd/elf_wave/7.png",
+      "raw/w4hd/elf_wave/8.png"
      ],
      "fps": 7
     }
@@ -676,18 +721,175 @@
      "fps": 6
     }
    }
+  },
+  "squirrel": {
+   "source": "POC w3 HD",
+   "anims": {
+    "idle": {
+     "files": [
+      "raw/w3hd/squirrel_idle/0.png"
+     ]
+    },
+    "throw": {
+     "files": [
+      "raw/w3hd/squirrel_throw/0.png",
+      "raw/w3hd/squirrel_throw/1.png",
+      "raw/w3hd/squirrel_throw/2.png",
+      "raw/w3hd/squirrel_throw/3.png",
+      "raw/w3hd/squirrel_throw/4.png",
+      "raw/w3hd/squirrel_throw/5.png",
+      "raw/w3hd/squirrel_throw/6.png",
+      "raw/w3hd/squirrel_throw/7.png"
+     ],
+     "fps": 16
+    }
+   }
+  },
+  "boar": {
+   "source": "POC w3 HD",
+   "anims": {
+    "run": {
+     "files": [
+      "raw/w3hd/boar_run/0.png",
+      "raw/w3hd/boar_run/1.png",
+      "raw/w3hd/boar_run/2.png",
+      "raw/w3hd/boar_run/3.png",
+      "raw/w3hd/boar_run/4.png",
+      "raw/w3hd/boar_run/5.png",
+      "raw/w3hd/boar_run/6.png",
+      "raw/w3hd/boar_run/7.png"
+     ],
+     "fps": 10
+    }
+   }
+  },
+  "hedgehog": {
+   "source": "POC w3 HD",
+   "anims": {
+    "wave": {
+     "files": [
+      "raw/w3hd/hedgehog_wave/0.png",
+      "raw/w3hd/hedgehog_wave/1.png",
+      "raw/w3hd/hedgehog_wave/2.png",
+      "raw/w3hd/hedgehog_wave/3.png",
+      "raw/w3hd/hedgehog_wave/4.png",
+      "raw/w3hd/hedgehog_wave/5.png",
+      "raw/w3hd/hedgehog_wave/6.png",
+      "raw/w3hd/hedgehog_wave/7.png",
+      "raw/w3hd/hedgehog_wave/8.png"
+     ],
+     "fps": 6
+    }
+   }
+  },
+  "penguin_walk": {
+   "source": "POC w4 HD",
+   "anims": {
+    "walk": {
+     "files": [
+      "raw/w4hd/penguin_walk/0.png",
+      "raw/w4hd/penguin_walk/1.png",
+      "raw/w4hd/penguin_walk/2.png",
+      "raw/w4hd/penguin_walk/3.png",
+      "raw/w4hd/penguin_walk/4.png",
+      "raw/w4hd/penguin_walk/5.png",
+      "raw/w4hd/penguin_walk/6.png",
+      "raw/w4hd/penguin_walk/7.png"
+     ],
+     "fps": 10
+    }
+   }
+  },
+  "wolf": {
+   "source": "POC w4 HD",
+   "anims": {
+    "idle": {
+     "files": [
+      "raw/w4hd/wolf_idle/0.png"
+     ]
+    },
+    "run": {
+     "files": [
+      "raw/w4hd/wolf_run/0.png",
+      "raw/w4hd/wolf_run/1.png",
+      "raw/w4hd/wolf_run/2.png",
+      "raw/w4hd/wolf_run/3.png",
+      "raw/w4hd/wolf_run/4.png",
+      "raw/w4hd/wolf_run/5.png",
+      "raw/w4hd/wolf_run/6.png"
+     ],
+     "fps": 14
+    },
+    "howl": {
+     "files": [
+      "raw/w4hd/wolf_howl/0.png",
+      "raw/w4hd/wolf_howl/1.png",
+      "raw/w4hd/wolf_howl/2.png",
+      "raw/w4hd/wolf_howl/3.png",
+      "raw/w4hd/wolf_howl/4.png",
+      "raw/w4hd/wolf_howl/5.png",
+      "raw/w4hd/wolf_howl/6.png",
+      "raw/w4hd/wolf_howl/7.png"
+     ],
+     "fps": 8
+    },
+    "sad": {
+     "files": [
+      "raw/w4hd/wolf_sad/0.png",
+      "raw/w4hd/wolf_sad/1.png",
+      "raw/w4hd/wolf_sad/2.png",
+      "raw/w4hd/wolf_sad/3.png",
+      "raw/w4hd/wolf_sad/4.png",
+      "raw/w4hd/wolf_sad/5.png"
+     ],
+     "fps": 5
+    },
+    "front": {
+     "files": [
+      "raw/wolf/rotations/south.png"
+     ]
+    }
+   }
+  },
+  "cub": {
+   "source": "POC w4 HD",
+   "anims": {
+    "idle": {
+     "files": [
+      "raw/w4hd/cub_idle/0.png"
+     ]
+    },
+    "run": {
+     "files": [
+      "raw/w4hd/cub_run/0.png",
+      "raw/w4hd/cub_run/1.png",
+      "raw/w4hd/cub_run/2.png",
+      "raw/w4hd/cub_run/3.png",
+      "raw/w4hd/cub_run/4.png",
+      "raw/w4hd/cub_run/5.png",
+      "raw/w4hd/cub_run/6.png",
+      "raw/w4hd/cub_run/7.png"
+     ],
+     "fps": 12
+    },
+    "front": {
+     "files": [
+      "raw/cub/rotations/south.png"
+     ]
+    }
+   }
   }
  },
  "cutouts": {
   "interior_window": {
    "from": "interior",
    "box": [
-    160,
-    26,
-    245,
-    140
+    272,
+    40,
+    424,
+    228
    ],
-   "note": "ventana del salón sin el vidrio: se dibuja delante de la familia de lobos"
+   "note": "ventana del salón HD sin el vidrio"
   }
  }
 }

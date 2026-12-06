@@ -65,12 +65,13 @@ const A = {
   kitten: loadSet(S.kitten),
   batSet: loadSet(S.bat), ratSet: loadSet(S.rat), // mundo 1 HD: enemigos animados
   bgGrove: imgOrNull(S.bg_grove),
-  props: Object.fromEntries(Object.keys(S).filter(k => /^(spring|summer)_/.test(k)).map(k => [k, img(S[k])])), // decoración HD
+  props: Object.fromEntries(Object.keys(S).filter(k => /^(spring|summer|autumn|winter)_/.test(k)).map(k => [k, img(S[k])])), // decoración HD
+  bgGroveAutumn: imgOrNull(S.bg_grove_autumn), cuddle: imgOrNull(S.cuddle),
   motherThin: Array.isArray(S.mother_thin) ? S.mother_thin.map(img) : [], // de la más flaca a la menos
   bg: imgOrNull(S.bg),
   bgSummer: imgOrNull(S.bg_summer),
   bgAutumn: imgOrNull(S.bg_autumn),
-  squirrel: imgOrNull(S.squirrel), boar: imgOrNull(S.boar), hedgehog: imgOrNull(S.hedgehog), leafRaft: imgOrNull(S.leaf_raft),
+  squirrelSet: loadSet(S.squirrel), boarSet: loadSet(S.boar), hedgehogSet: loadSet(S.hedgehog), leafRaft: imgOrNull(S.leaf_raft), // otoño HD
   bossSquirrel: imgOrNull(S.boss_squirrel), bossSquirrelEat: loadSet(S.boss_squirrel_eat),
   crabSet: loadSet(S.crab), beeSet: loadSet(S.bee), urchinSet: loadSet(S.urchin), turtleSet: loadSet(S.turtle), // verano HD
   bgGroveSummer: imgOrNull(S.bg_grove_summer),
@@ -89,7 +90,7 @@ const A = {
   xmasTree: imgOrNull(S.xmas_tree), candyCane: imgOrNull(S.candy_cane), gifts: imgOrNull(S.gifts), lamp: imgOrNull(S.lamp),
   thinIce: imgOrNull(S.thin_ice), icicle: imgOrNull(S.icicle),
   sleigh: imgOrNull(S.sleigh), sleighSet: loadSet(S.sleigh_fly),
-  snowman: imgOrNull(S.snowman), snowmanSet: loadSet(S.snowman_throw), penguin: imgOrNull(S.penguin),
+  snowman: imgOrNull(S.snowman), snowmanSet: loadSet(S.snowman_throw), penguin: imgOrNull(S.penguin), penguinSet: loadSet(S.penguin_walk),
   elf: imgOrNull(S.elf), elfSet: loadSet(S.elf_wave),
   wolf: loadSet(S.wolf), cub: loadSet(S.cub),
   house: imgOrNull(S.house), interior: imgOrNull(S.interior), momLying: imgOrNull(S.mom_lying), heroLying: imgOrNull(S.hero_lying),
@@ -116,10 +117,17 @@ for (const [set, sc] of [[A.crabSet, 0.45], [A.beeSet, 0.5], [A.urchinSet, 0.44]
   if (set) for (const a in set.anims) for (const f of set.anims[a].frames) f.drawScale = sc;
 if (A.mushroom) A.mushroom.drawScale = 0.55;
 if (A.log) A.log.drawScale = 0.82;
+// otoño e invierno HD
+for (const [set, sc] of [[A.squirrelSet, 0.55], [A.boarSet, 0.6], [A.hedgehogSet, 0.6], [A.bossSquirrelEat, 0.82],
+  [A.snowmanSet, 0.56], [A.penguinSet, 0.52], [A.elfSet, 0.52], [A.sleighSet, 0.6], [A.wolf, 1.2], [A.cub, 0.62]])
+  if (set) for (const a in set.anims) for (const f of set.anims[a].frames) f.drawScale = sc;
+if (A.wolf && A.wolf.anims.front) A.wolf.anims.front.frames[0].drawScale = 0; // (la vista de frente se dibuja aparte)
+for (const [im, sc] of [[A.leafRaft, 0.74], [A.bossSquirrel, 0.82], [A.snowman, 0.56], [A.penguin, 0.52], [A.elf, 0.52], [A.sleigh, 0.6], [A.cuddle, 1.0]])
+  if (im) im.drawScale = sc;
 
 // ---------------- Estaciones ----------------
-const AUTUMN_HORIZON = 200; // fila de la imagen de otoño donde la hierba toca la tierra
-const WINTER_HORIZON = 194; // fila de la imagen de invierno donde la nieve del fondo toca el suelo
+const AUTUMN_HORIZON = 350; // fila de la imagen de otoño (HD) donde la hojarasca toca la tierra
+const WINTER_HORIZON = 344; // fila de la imagen de invierno (HD) donde la nieve del fondo toca el suelo
 // Fondo, terreno, agua y ambiente de cada mundo. `horizon` = fila de la imagen de fondo
 // donde la hierba toca la tierra (se alinea con el césped jugable).
 const SEASON_CFG = {
@@ -127,7 +135,7 @@ const SEASON_CFG = {
     sky: ['#5fd3f5', '#a8ecf7'], grove: () => A.bgGrove },
   summer: { bg: () => A.bgSummer, tiles: () => A.tilesSummer || A.tiles, horizon: 352, water: true, ambient: 'sparkles',
     sky: ['#6fe2f7', '#b8f2f7'], waterfall: { x0: 442, x1: 493, y0: 82, y1: 293 }, grove: () => A.bgGroveSummer },
-  autumn: { bg: () => A.bgAutumn, tiles: () => A.tilesAutumn || A.tiles, horizon: AUTUMN_HORIZON, water: true, ambient: 'leaves',
+  autumn: { bg: () => A.bgAutumn, tiles: () => A.tilesAutumn || A.tiles, horizon: AUTUMN_HORIZON, water: true, ambient: 'leaves', grove: () => A.bgGroveAutumn,
     sky: ['#f7b267', '#ffe0a8'], wind: true, sunrays: true },
   winter: { bg: () => A.bgWinter, tiles: () => A.tilesWinter || A.tiles, horizon: WINTER_HORIZON, water: true, ambient: 'snow',
     sky: ['#3b2a6b', '#c9a6e0'], village: true, haze: 'rgba(200,210,255,0.06)' },
@@ -1585,11 +1593,12 @@ function drawEnemy(e, cx, cy) {
     if (fly && drawFrame(frameAt(fly, e.animT), fx, fy, e.vx < 0, 1, sy, alpha)) return;
   } else if (e.type === 'squirrel') {
     e.throwAnim = Math.max(0, (e.throwAnim || 0) - 1 / 60);
-    const sq = e.throwAnim > 0 ? 0.9 : 1 + Math.sin(e.animT * 3) * 0.02;
-    if (drawFrame(A.squirrel, fx, fy, e.facing > 0, 2 - sq, sq * sy, alpha)) return;
+    const thr = anim(A.squirrelSet, 'throw'), idle = anim(A.squirrelSet, 'idle'); // lanza la bellota (animado)
+    const f = e.throwAnim > 0 && thr ? thr.frames[Math.min(thr.frames.length - 1, Math.floor((0.25 - e.throwAnim) / 0.25 * thr.frames.length))] : idle && idle.frames[0];
+    if (drawFrame(f, fx, fy, e.facing < 0, 1, sy * (1 + Math.sin(e.animT * 3) * 0.015), alpha)) return;
   } else if (e.type === 'boar') {
-    const bob = e.alive ? Math.abs(Math.sin(e.animT * (e.charge > 0.5 ? 18 : 8))) * 2 : 0;
-    if (drawFrame(A.boar, fx, fy - bob, e.vx > 0, 1, sy, alpha)) return;
+    const run = anim(A.boarSet, 'run'); // trota; al embestir, más rápido
+    if (run && drawFrame(frameAt(run, e.animT, e.charge > 0.5 ? 20 : 10), fx, fy, e.vx < 0, 1, sy, alpha)) return;
   } else if (e.type === 'crab') {
     const walk = anim(A.crabSet, 'walk'); // camina de lado (animado)
     if (walk && drawFrame(frameAt(walk, e.animT), fx, fy, false, 1, sy, alpha)) return;
@@ -1640,7 +1649,7 @@ function drawMover(m, cx, cy) {
 }
 
 function drawLeafRaft(m, cx, cy) {
-  const L = m.leaf, x = m.x + m.w / 2 - cx, y = m.y - cy + 18;
+  const L = m.leaf, x = m.x + m.w / 2 - cx, y = m.y - cy + (A.leafRaft && A.leafRaft.drawScale ? A.leafRaft.naturalHeight * A.leafRaft.drawScale - 10 : 18);
   if (L.st === 'under') return;
   const warn = L.st === 'shake' || (L.st === 'float' && L.stand > LEAF_STAND * 0.5);
   const alpha = L.st === 'sink' ? 1 - L.t / 0.45 : L.st === 'rise' ? L.t / 0.4 : 1;
@@ -1685,12 +1694,13 @@ function drawKitten(cx, cy) {
   if (LV.world.messenger === 'elf') {
     const wave = anim(A.elfSet, 'wave');
     const f = wave ? frameAt(wave, k.animT, 7) : A.elf;
-    if (!drawFrame(f, fx, fy, false)) { ctx.fillStyle = '#3aa655'; ctx.fillRect(Math.round(fx - 10), Math.round(fy - 30), 20, 30); }
+    if (!drawFrame(f, fx, fy, true)) { ctx.fillStyle = '#3aa655'; ctx.fillRect(Math.round(fx - 10), Math.round(fy - 30), 20, 30); } // mira hacia Simba
   } else if (LV.world.messenger === 'hedgehog') {
-    if (!drawFrame(A.hedgehog, fx, fy, false)) { ctx.fillStyle = '#8a6a4a'; ctx.fillRect(Math.round(fx - 14), Math.round(fy - 18), 28, 18); }
+    const wave = anim(A.hedgehogSet, 'wave');
+    if (!(wave && drawFrame(frameAt(wave, k.animT), fx, fy + 2, true))) { ctx.fillStyle = '#8a6a4a'; ctx.fillRect(Math.round(fx - 14), Math.round(fy - 18), 28, 18); }
   } else if (LV.world.messenger === 'turtle') {
     const wave = anim(A.turtleSet, 'wave');
-    if (!(wave && drawFrame(frameAt(wave, k.animT), fx, fy + 3, false))) { ctx.fillStyle = '#4caf50'; ctx.fillRect(Math.round(fx - 16), Math.round(fy - 20), 32, 20); }
+    if (!(wave && drawFrame(frameAt(wave, k.animT), fx, fy + 3, true))) { ctx.fillStyle = '#4caf50'; ctx.fillRect(Math.round(fx - 16), Math.round(fy - 20), 32, 20); }
   } else if (!(sit && drawFrame(frameAt(sit, k.animT, 5), fx, fy, true))) {
     ctx.fillStyle = '#f2a65a'; ctx.fillRect(Math.round(fx - 12), Math.round(fy - 22), 24, 22);
   }

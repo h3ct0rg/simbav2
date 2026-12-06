@@ -625,7 +625,7 @@ function drawSquirrelSprite(b, fx, fy, blink) {
   }
   b.throwAnim = Math.max(0, (b.throwAnim || 0) - 1 / 60);
   if (b.throwAnim > 0) { sx = 1.08; sy = 0.92; }
-  if (!drawFrame(f, fx, fy, b.dir > 0, sx, sy, blink ? 0.35 : 1)) {
+  if (!drawFrame(f, fx, fy, b.dir < 0, sx, sy, blink ? 0.35 : 1)) { // el sprite HD mira a la derecha
     ctx.fillStyle = '#c0582b'; ctx.fillRect(Math.round(fx - b.w / 2), Math.round(fy - b.h), b.w, b.h);
   }
 }

@@ -33,7 +33,7 @@ function buildWinter(a) {
   // muñecos de nieve: quietos, lanzan bolas de nieve en arco
   for (const s of a.snowmen) a.enemies.push({ type: 'snowman', x: s.c * TS + 1, y: (s.r + 1) * TS - 40, w: 30, h: 40, vx: 0, vy: 0,
     alive: true, deadT: 0, animT: Math.random() * 3, throwT: 1.2 + Math.random(), facing: -1 });
-  a.decor = a.isRoom ? [] : LV.world.season === 'winter' ? placeDecor(a) : LV.world.season === 'spring' ? placeDecor(a, SPRING_KINDS) : LV.world.season === 'summer' ? placeDecor(a, SUMMER_KINDS) : [];
+  a.decor = a.isRoom ? [] : LV.world.season === 'winter' ? placeDecor(a, WINTER_KINDS) : LV.world.season === 'spring' ? placeDecor(a, SPRING_KINDS) : LV.world.season === 'summer' ? placeDecor(a, SUMMER_KINDS) : LV.world.season === 'autumn' ? placeDecor(a, AUTUMN_KINDS) : [];
 }
 const makeIcicle = (x, y, arenaOne) => ({ x, y0: y, y, st: 'hang', t: 0, vy: 0, arena: arenaOne, grow: 1 });
 
@@ -198,17 +198,18 @@ function drawWinterEnemy(e, fx, fy, sy, alpha) {
     let f = A.snowman;
     if (thr && e.throwAnim > 0) f = thr.frames[Math.min(thr.frames.length - 1, Math.floor((0.5 - e.throwAnim) / 0.5 * thr.frames.length))];
     const wob = e.alive ? 1 + Math.sin(e.animT * 2.5) * 0.015 : 1;
-    if (drawFrame(f, fx, fy, e.facing > 0, 1, sy * wob, alpha)) return true;
+    if (drawFrame(f, fx, fy, e.facing < 0, 1, sy * wob, alpha)) return true; // el sprite HD mira a la derecha
     ctx.globalAlpha = alpha; ctx.fillStyle = '#ffffff';
     ctx.beginPath(); ctx.arc(fx, fy - 12, 12, 0, Math.PI * 2); ctx.arc(fx, fy - 30, 9, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = 1;
     return true;
   }
   if (e.type === 'penguin') {
     const sliding = e.slide > 0.35;
-    const rot = sliding || !e.alive ? 0 : Math.sin(e.animT * 10) * 0.12; // contoneo al caminar
-    ctx.save(); ctx.translate(Math.round(fx), Math.round(fy)); ctx.rotate(rot); ctx.translate(-Math.round(fx), -Math.round(fy));
+    const rot = sliding ? (e.vx > 0 ? 1 : -1) * 1.2 : 0; // de panza: se tumba hacia delante
+    ctx.save(); ctx.translate(Math.round(fx), Math.round(fy - 10)); ctx.rotate(rot); ctx.translate(-Math.round(fx), -Math.round(fy - 10));
     const hop = e.slide && !sliding ? -Math.sin(e.slide / 0.35 * Math.PI) * 8 : 0;
-    const okd = drawFrame(A.penguin, fx, fy + hop, e.vx > 0, 1, sy, alpha);
+    const walk = anim(A.penguinSet, 'walk'); // se contonea al caminar (animado)
+    const okd = drawFrame(walk && !sliding ? frameAt(walk, e.animT) : A.penguin, fx, fy + hop + (sliding ? 8 : 0), e.vx < 0, 1, sy, alpha);
     ctx.restore();
     if (okd) return true;
     ctx.globalAlpha = alpha; ctx.fillStyle = '#20263a'; ctx.fillRect(Math.round(fx - 14), Math.round(fy - 24), 28, 24); ctx.globalAlpha = 1;
@@ -226,6 +227,11 @@ function seeded(str) {
 // Primavera HD: flores, arbustos y detalles (los nombres de los sprites spring_*)
 const SPRING_KINDS = ['tulips', 'daffodils', 'bush', 'lupine', 'daisies', 'mushroom', 'rock', 'butterfly', 'fence', 'sapling',
   'clover', 'sunflower', 'grass', 'stump', 'sign', 'birdhouse', 'tulips', 'daisies', 'grass', 'bush'].map(n => 'spring_' + n);
+const AUTUMN_KINDS = ['pumpkin', 'leafpile', 'mushrooms', 'maple', 'acorns', 'scarecrow', 'hay', 'log', 'wheat', 'berries', 'apples',
+  'lantern', 'orangebush', 'pinecones', 'wheelbarrow', 'drygrass', 'pumpkin', 'leafpile', 'orangebush', 'maple'].map(n => 'autumn_' + n);
+// invierno: los árboles con luces y los faroles con guirnalda de antes, más la decoración HD
+const WINTER_KINDS = ['tree', 'lamps', 'gifts', 'candy', 'tree', 'lamps', ...['pine', 'snowman', 'sled', 'bench', 'wreath', 'lantern',
+  'frostbush', 'firewood', 'gingerbread', 'mailbox', 'rock', 'nutcracker', 'pine', 'tree', 'gifts'].map(n => 'winter_' + n)];
 const SUMMER_KINDS = ['palm', 'scallop', 'starfish', 'coconuts', 'hibiscus', 'umbrella', 'sandcastle', 'conch', 'fern', 'driftwood',
   'paradise', 'tidepool', 'bucket', 'torch', 'aloe', 'lifebuoy', 'palm', 'hibiscus', 'fern', 'starfish'].map(n => 'summer_' + n);
 function placeDecor(a, springKinds) {
@@ -250,10 +256,10 @@ function placeDecor(a, springKinds) {
       const r = surface(c), y = r * TS;
       if (kind === 'lamps') { // dos faroles con una guirnalda de luces entre ellos
         out.push({ kind: 'lamp', x: c * TS + 16, y }, { kind: 'lamp', x: (c + 5) * TS + 16, y, garlandFrom: (c) * TS + 16 });
-      } else if (springKinds) out.push({ kind: 'spring', name: kind, x: c * TS + 16, y, flip: rnd() < 0.5 });
+      } else if (kind.includes('_')) out.push({ kind: 'spring', name: kind, x: c * TS + 16, y, flip: rnd() < 0.5 }); // decoración HD
       else out.push({ kind, x: c * TS + (kind === 'tree' ? 32 : 16), y, ph: rnd() * 6 });
       mark(c + need - 1, 1);
-      c += need + (springKinds ? 2 + Math.floor(rnd() * 4) : 6 + Math.floor(rnd() * 7));
+      c += need + (kind.includes('_') ? 2 + Math.floor(rnd() * 4) : 6 + Math.floor(rnd() * 7));
     } else c += 1;
   }
   return out;
@@ -330,12 +336,12 @@ function drawDecor(cx, cy, front) {
 }
 
 // ---------- Fondo de invierno: pueblo, humo, estrellas y trineo ----------
-const VILLAGE_CHIMNEYS = [[58, 36], [118, 38], [166, 36], [247, 33], [316, 35], [347, 37]]; // en la imagen del pueblo
+const VILLAGE_CHIMNEYS = []; // el pueblo HD ya trae el humo dibujado
 const VILLAGE_GAP = 220; // bosque entre pueblo y pueblo
 function drawVillage(cx, groundY) {
   const im = A.village;
   if (!ok(im)) return;
-  const sc = 0.58, w = im.naturalWidth * sc, h = im.naturalHeight * sc, span = w + VILLAGE_GAP;
+  const sc = 0.42, w = im.naturalWidth * sc, h = im.naturalHeight * sc, span = w + VILLAGE_GAP;
   const px = cx * 0.36, y0 = Math.round(groundY - h - 2);
   ctx.save();
   for (let x = -(px % span) - span; x < VW + span; x += span) {
@@ -391,7 +397,7 @@ function drawSleigh() {
   const fly = anim(A.sleighSet, 'fly');
   const f = fly ? frameAt(fly, sleigh.ph, 10) : A.sleigh;
   const y = sleigh.y + Math.sin(sleigh.ph * 2) * 6;
-  drawFrame(f, sleigh.x, y + 30, true, 0.62, 0.62, 0.95); // el sprite mira a la derecha: se espeja (vuela hacia la izquierda)
+  drawFrame(f, sleigh.x, y + 30, true, 0.62, 0.62, 0.95); // (drawScale del sprite HD además) // el sprite mira a la derecha: se espeja (vuela hacia la izquierda)
 }
 
 // ---------- Nieve en capas ----------
