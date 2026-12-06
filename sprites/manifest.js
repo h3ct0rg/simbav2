@@ -6435,6 +6435,7 @@ window.SPRITES = {
  "autumn_wheelbarrow": "autumn_wheelbarrow/autumn_wheelbarrow.png",
  "autumn_drygrass": "autumn_drygrass/autumn_drygrass.png",
  "cuddle": "cuddle/cuddle.png",
+ "window_wolves": "window_wolves/window_wolves.png",
  "winter_tree": "winter_tree/winter_tree.png",
  "winter_candy": "winter_candy/winter_candy.png",
  "winter_gifts": "winter_gifts/winter_gifts.png",
@@ -6549,4 +6550,4 @@ window.SPRITES = {
   "wang_7": "tiles_winter/wang_7.png"
  }
 };
-window.SPRITES_VERSION = '20261206034849';
+window.SPRITES_VERSION = '20261206082625';

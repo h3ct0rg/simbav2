@@ -66,7 +66,7 @@ const A = {
   batSet: loadSet(S.bat), ratSet: loadSet(S.rat), // mundo 1 HD: enemigos animados
   bgGrove: imgOrNull(S.bg_grove),
   props: Object.fromEntries(Object.keys(S).filter(k => /^(spring|summer|autumn|winter)_/.test(k)).map(k => [k, img(S[k])])), // decoración HD
-  bgGroveAutumn: imgOrNull(S.bg_grove_autumn), cuddle: imgOrNull(S.cuddle),
+  bgGroveAutumn: imgOrNull(S.bg_grove_autumn), cuddle: imgOrNull(S.cuddle), windowWolves: imgOrNull(S.window_wolves),
   motherThin: Array.isArray(S.mother_thin) ? S.mother_thin.map(img) : [], // de la más flaca a la menos
   bg: imgOrNull(S.bg),
   bgSummer: imgOrNull(S.bg_summer),

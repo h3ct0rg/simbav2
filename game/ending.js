@@ -330,10 +330,13 @@ function drawMemories(E) {
     ctx.fillStyle = '#f7f2e8'; ctx.fillRect(-fw / 2 - 6, -fh / 2 - 6, fw + 12, fh + 30);       // marco de foto
     if (m.wolves) {
       ctx.fillStyle = '#26304f'; ctx.fillRect(-fw / 2, -fh / 2, fw, fh);
-      const w = anim(A.wolf, 'idle'), c = anim(A.cub, 'idle');
       ctx.save(); ctx.beginPath(); ctx.rect(-fw / 2, -fh / 2, fw, fh); ctx.clip();
-      if (w) drawFrame(w.frames[0], 8, fh / 2 - 4, true, 0.62, 0.62);
-      if (c) { drawFrame(c.frames[0], -34, fh / 2 - 4, false, 0.8, 0.8); drawFrame(c.frames[0], 46, fh / 2 - 4, true, 0.7, 0.7); }
+      const bg = A.bgWinter, fam = A.windowWolves;
+      ctx.imageSmoothingEnabled = true;
+      if (ok(bg)) { const s = fh / bg.naturalHeight, sw = fw / s; ctx.drawImage(bg, (bg.naturalWidth - sw) / 2, 0, sw, bg.naturalHeight, -fw / 2, -fh / 2, fw, fh); }
+      if (ok(fam)) { const s = 0.6; ctx.drawImage(fam, -80 * s, fh / 2 - 154 * s, 160 * s, 160 * s); } // retrato de familia
+      else { const w = anim(A.wolf, 'idle'); if (w) drawFrame(w.frames[0], 8, fh / 2 - 4, true, 0.62, 0.62); }
+      ctx.imageSmoothingEnabled = false;
       ctx.restore();
     } else if (ok(m.im)) {
       const s = fh / m.im.naturalHeight, sw = fw / s; // recorte centrado de la estación
@@ -525,18 +528,19 @@ function drawFlames(x, y, w, h) {
 // La familia de lobos mira desde FUERA: de frente, con tinte nocturno, detrás del marco
 // de la ventana y de la nieve del alféizar, y empañando el vidrio con su aliento.
 const tintCache = new Map();
-function nightTint(im) {
+function nightTint(im, tint = 0.5) {
   if (!ok(im)) return null;
-  if (!tintCache.has(im)) {
+  const key = im.src + '|' + tint;
+  if (!tintCache.has(key)) {
     const c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight;
     const g = c.getContext('2d'); g.imageSmoothingEnabled = false; g.drawImage(im, 0, 0);
-    g.globalCompositeOperation = 'source-atop'; g.fillStyle = 'rgba(38,58,128,0.5)'; g.fillRect(0, 0, c.width, c.height);
-    tintCache.set(im, c);
+    g.globalCompositeOperation = 'source-atop'; g.fillStyle = `rgba(38,58,128,${tint})`; g.fillRect(0, 0, c.width, c.height);
+    tintCache.set(key, c);
   }
-  return tintCache.get(im);
+  return tintCache.get(key);
 }
-function drawOutside(im, x, feetY, sc) { // dibuja anclado por los pies
-  const c = nightTint(im);
+function drawOutside(im, x, feetY, sc, tint = 0.5) { // dibuja anclado por los pies
+  const c = nightTint(im, tint);
   if (!c) return null;
   const w = c.width * sc, h = c.height * sc;
   ctx.imageSmoothingEnabled = true;
@@ -554,14 +558,16 @@ function drawWindowView(X, Y, sc) {
   };
   for (let k = 0; k < 10; k++) snow(k);
   if (SAVE.wolfFed) {
-    const wolf = anim(A.wolf, 'front'), cub = anim(A.cub, 'front');
+    // la familia de lobos (HD) asomada al vidrio: el lobo al centro y un cachorro a cada lado
+    const fam = A.windowWolves, fsc = sc * 0.86, breathe = Math.sin(menuT * 1.4) * 0.6 * sc;
     const fog = [];
-    if (wolf) { const r = drawOutside(wolf.frames[0], X(318), Y(214) + Math.sin(menuT * 1.2) * 1, 0.95); if (r) fog.push([X(318), r.top + r.h * 0.3]); }
-    if (cub) [[372, 0], [398, 1.7]].forEach(([cx, ph]) => {
-      const bob = Math.max(0, Math.sin(menuT * 1.8 + ph)) * 6; // se asoman y se esconden
-      const r = drawOutside(cub.frames[0], X(cx), Y(212) - bob, 1.15);
-      if (r) fog.push([X(cx), r.top + r.h * 0.42]);
-    });
+    if (ok(fam)) {
+      const r = drawOutside(fam, X(g.x + g.w / 2), Y(g.y + g.h) + 6 * fsc + breathe, fsc, 0.14);
+      if (r) { const cx = X(g.x + g.w / 2); fog.push([cx, r.top + r.h * 0.5], [cx - 42 * fsc, r.top + r.h * 0.8], [cx + 40 * fsc, r.top + r.h * 0.8]); }
+    } else {
+      const wolf = anim(A.wolf, 'front');
+      if (wolf) { const r = drawOutside(wolf.frames[0], X(318), Y(214), 0.95); if (r) fog.push([X(318), r.top + r.h * 0.3]); }
+    }
     for (const [i, [fx, fy]] of fog.entries()) { // vaho en el vidrio
       const k = 0.5 + 0.5 * Math.sin(menuT * 1.6 + i * 2);
       ctx.fillStyle = `rgba(220,235,255,${0.1 + 0.12 * k})`;
