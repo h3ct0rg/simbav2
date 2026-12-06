@@ -79,26 +79,14 @@
    "url": "https://api.pixellab.ai/mcp/images/7f5bf126-8ccc-457a-b967-677c4c60ee1f/download"
   },
   "bg_summer": {
-   "url": "https://api.pixellab.ai/mcp/images/cc66e83c-459b-4a93-9036-b7a72795a4aa/download",
+   "file": "raw/w2hd/bg_summer.png",
    "crop": false
   },
-  "crab": {
-   "url": "https://api.pixellab.ai/mcp/images/f533b6d5-d62d-402c-a4f6-65623bfb0850/download"
-  },
-  "bee": {
-   "url": "https://api.pixellab.ai/mcp/images/4bc0c612-5784-4382-b538-c8ab4c5e270d/download"
-  },
-  "urchin": {
-   "url": "https://api.pixellab.ai/mcp/images/b84cf79c-3f3f-4e0d-850d-9da64066fddb/download"
-  },
-  "turtle": {
-   "url": "https://api.pixellab.ai/mcp/images/65aec335-bd5d-466c-8e61-fb30212856c7/download"
-  },
   "mushroom": {
-   "url": "https://api.pixellab.ai/mcp/images/3c02962b-4e9a-4385-8116-585d186df880/download"
+   "file": "raw/w2hd/mushroom.png"
   },
   "log": {
-   "url": "https://api.pixellab.ai/mcp/images/95517e6d-a0a1-48dd-b79e-6ef3743257e8/download"
+   "file": "raw/w2hd/log.png"
   },
   "bg_autumn": {
    "url": "https://api.pixellab.ai/mcp/images/f4216667-ee7e-4c0b-9a8c-f89c9978d032/download",
@@ -232,6 +220,58 @@
   },
   "spring_birdhouse": {
    "file": "raw/w1hd/spring/birdhouse.png"
+  },
+  "bg_grove_summer": {
+   "file": "raw/w2hd/bg_grove_summer.png",
+   "fade_x": 28
+  },
+  "summer_palm": {
+   "file": "raw/w2hd/summer/palm.png"
+  },
+  "summer_scallop": {
+   "file": "raw/w2hd/summer/scallop.png"
+  },
+  "summer_starfish": {
+   "file": "raw/w2hd/summer/starfish.png"
+  },
+  "summer_coconuts": {
+   "file": "raw/w2hd/summer/coconuts.png"
+  },
+  "summer_hibiscus": {
+   "file": "raw/w2hd/summer/hibiscus.png"
+  },
+  "summer_umbrella": {
+   "file": "raw/w2hd/summer/umbrella.png"
+  },
+  "summer_sandcastle": {
+   "file": "raw/w2hd/summer/sandcastle.png"
+  },
+  "summer_conch": {
+   "file": "raw/w2hd/summer/conch.png"
+  },
+  "summer_fern": {
+   "file": "raw/w2hd/summer/fern.png"
+  },
+  "summer_driftwood": {
+   "file": "raw/w2hd/summer/driftwood.png"
+  },
+  "summer_paradise": {
+   "file": "raw/w2hd/summer/paradise.png"
+  },
+  "summer_tidepool": {
+   "file": "raw/w2hd/summer/tidepool.png"
+  },
+  "summer_bucket": {
+   "file": "raw/w2hd/summer/bucket.png"
+  },
+  "summer_torch": {
+   "file": "raw/w2hd/summer/torch.png"
+  },
+  "summer_aloe": {
+   "file": "raw/w2hd/summer/aloe.png"
+  },
+  "summer_lifebuoy": {
+   "file": "raw/w2hd/summer/lifebuoy.png"
   }
  },
  "tilesets": {
@@ -245,8 +285,8 @@
    "note": "tileset de primavera original: base de los recoloreados de otoño e invierno"
   },
   "tiles_summer": {
-   "image": "raw/tileset_summer.png",
-   "meta": "raw/tileset_summer_meta.json"
+   "image": "raw/tileset_summer_hd.png",
+   "meta": "raw/tileset_summer_hd_meta.json"
   },
   "tiles_autumn": {
    "recolor_from": "tiles_classic",
@@ -260,29 +300,29 @@
  },
  "frame_sets": {
   "boss_crab": {
-   "source": "animate_image 6eab74b0-7413-418e-b7c0-0e9ed5ac95d4 sobre la imagen 802721c2 (pinzas en alto)",
+   "source": "POC w2 HD: Don Pinzas",
    "anims": {
     "idle": {
      "files": [
-      "raw/crab_slam/0.png"
+      "raw/w2hd/pinzas_slam/0.png"
      ]
     },
     "slam": {
      "files": [
-      "raw/crab_slam/1.png",
-      "raw/crab_slam/2.png",
-      "raw/crab_slam/3.png",
-      "raw/crab_slam/4.png",
-      "raw/crab_slam/5.png",
-      "raw/crab_slam/6.png",
-      "raw/crab_slam/7.png",
-      "raw/crab_slam/8.png"
+      "raw/w2hd/pinzas_slam/1.png",
+      "raw/w2hd/pinzas_slam/2.png",
+      "raw/w2hd/pinzas_slam/3.png",
+      "raw/w2hd/pinzas_slam/4.png",
+      "raw/w2hd/pinzas_slam/5.png",
+      "raw/w2hd/pinzas_slam/6.png",
+      "raw/w2hd/pinzas_slam/7.png",
+      "raw/w2hd/pinzas_slam/8.png"
      ],
      "fps": 30
     },
     "stuck": {
      "files": [
-      "raw/crab_slam/8.png"
+      "raw/w2hd/pinzas_slam/8.png"
      ]
     }
    }
@@ -562,6 +602,78 @@
       "raw/w1hd/bruto_idle/0.png"
      ],
      "fps": 1
+    }
+   }
+  },
+  "crab": {
+   "source": "POC w2 HD",
+   "anims": {
+    "walk": {
+     "files": [
+      "raw/w2hd/crab_walk/0.png",
+      "raw/w2hd/crab_walk/1.png",
+      "raw/w2hd/crab_walk/2.png",
+      "raw/w2hd/crab_walk/3.png",
+      "raw/w2hd/crab_walk/4.png",
+      "raw/w2hd/crab_walk/5.png"
+     ],
+     "fps": 12
+    }
+   }
+  },
+  "bee": {
+   "source": "POC w2 HD",
+   "anims": {
+    "fly": {
+     "files": [
+      "raw/w2hd/bee_fly/0.png",
+      "raw/w2hd/bee_fly/1.png",
+      "raw/w2hd/bee_fly/2.png",
+      "raw/w2hd/bee_fly/3.png",
+      "raw/w2hd/bee_fly/4.png",
+      "raw/w2hd/bee_fly/5.png",
+      "raw/w2hd/bee_fly/6.png",
+      "raw/w2hd/bee_fly/7.png"
+     ],
+     "fps": 16
+    }
+   }
+  },
+  "urchin": {
+   "source": "POC w2 HD",
+   "anims": {
+    "pulse": {
+     "files": [
+      "raw/w2hd/urchin_pulse/0.png",
+      "raw/w2hd/urchin_pulse/1.png",
+      "raw/w2hd/urchin_pulse/2.png",
+      "raw/w2hd/urchin_pulse/3.png",
+      "raw/w2hd/urchin_pulse/4.png",
+      "raw/w2hd/urchin_pulse/5.png",
+      "raw/w2hd/urchin_pulse/6.png",
+      "raw/w2hd/urchin_pulse/7.png",
+      "raw/w2hd/urchin_pulse/8.png"
+     ],
+     "fps": 6
+    }
+   }
+  },
+  "turtle": {
+   "source": "POC w2 HD",
+   "anims": {
+    "wave": {
+     "files": [
+      "raw/w2hd/turtle_wave/0.png",
+      "raw/w2hd/turtle_wave/1.png",
+      "raw/w2hd/turtle_wave/2.png",
+      "raw/w2hd/turtle_wave/3.png",
+      "raw/w2hd/turtle_wave/4.png",
+      "raw/w2hd/turtle_wave/5.png",
+      "raw/w2hd/turtle_wave/6.png",
+      "raw/w2hd/turtle_wave/7.png",
+      "raw/w2hd/turtle_wave/8.png"
+     ],
+     "fps": 6
     }
    }
   }

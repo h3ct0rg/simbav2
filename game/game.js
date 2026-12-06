@@ -65,14 +65,15 @@ const A = {
   kitten: loadSet(S.kitten),
   batSet: loadSet(S.bat), ratSet: loadSet(S.rat), // mundo 1 HD: enemigos animados
   bgGrove: imgOrNull(S.bg_grove),
-  spring: Object.fromEntries(Object.keys(S).filter(k => k.startsWith('spring_')).map(k => [k.slice(7), img(S[k])])),
+  props: Object.fromEntries(Object.keys(S).filter(k => /^(spring|summer)_/.test(k)).map(k => [k, img(S[k])])), // decoración HD
   motherThin: Array.isArray(S.mother_thin) ? S.mother_thin.map(img) : [], // de la más flaca a la menos
   bg: imgOrNull(S.bg),
   bgSummer: imgOrNull(S.bg_summer),
   bgAutumn: imgOrNull(S.bg_autumn),
   squirrel: imgOrNull(S.squirrel), boar: imgOrNull(S.boar), hedgehog: imgOrNull(S.hedgehog), leafRaft: imgOrNull(S.leaf_raft),
   bossSquirrel: imgOrNull(S.boss_squirrel), bossSquirrelEat: loadSet(S.boss_squirrel_eat),
-  crab: imgOrNull(S.crab), bee: imgOrNull(S.bee), urchin: imgOrNull(S.urchin), turtle: imgOrNull(S.turtle),
+  crabSet: loadSet(S.crab), beeSet: loadSet(S.bee), urchinSet: loadSet(S.urchin), turtleSet: loadSet(S.turtle), // verano HD
+  bgGroveSummer: imgOrNull(S.bg_grove_summer),
   mushroom: imgOrNull(S.mushroom), log: imgOrNull(S.log),
   bossCrab: loadSet(S.boss_crab), // idle (pinzas arriba) · slam (golpe, 8 frames) · stuck (pinzas clavadas)
   caveBg: imgOrNull(S.cave_bg),
@@ -109,7 +110,12 @@ for (const f of A.motherThin) f.drawScale = HD_SCALE.mother_thin;
 if (A.momLying) A.momLying.drawScale = HD_SCALE.mom_lying;
 if (A.caveDoor) A.caveDoor.drawScale = HD_SCALE.cave_door;
 if (A.treeDoor) A.treeDoor.drawScale = HD_SCALE.tree_door;
-for (const k in A.spring) A.spring[k].drawScale = 0.62;
+for (const k in A.props) A.props[k].drawScale = 0.62;
+// verano HD
+for (const [set, sc] of [[A.crabSet, 0.45], [A.beeSet, 0.5], [A.urchinSet, 0.44], [A.turtleSet, 0.7], [A.bossCrab, 1.0]])
+  if (set) for (const a in set.anims) for (const f of set.anims[a].frames) f.drawScale = sc;
+if (A.mushroom) A.mushroom.drawScale = 0.55;
+if (A.log) A.log.drawScale = 0.82;
 
 // ---------------- Estaciones ----------------
 const AUTUMN_HORIZON = 200; // fila de la imagen de otoño donde la hierba toca la tierra
@@ -118,9 +124,9 @@ const WINTER_HORIZON = 194; // fila de la imagen de invierno donde la nieve del 
 // donde la hierba toca la tierra (se alinea con el césped jugable).
 const SEASON_CFG = {
   spring: { bg: () => A.bg, tiles: () => A.tiles, horizon: 366, water: false, ambient: 'petals',
-    sky: ['#5fd3f5', '#a8ecf7'], grove: true },
-  summer: { bg: () => A.bgSummer, tiles: () => A.tilesSummer || A.tiles, horizon: 212, water: true, ambient: 'sparkles',
-    sky: ['#6fe2f7', '#b8f2f7'], waterfall: { x0: 258, x1: 286, y0: 86, y1: 170 } },
+    sky: ['#5fd3f5', '#a8ecf7'], grove: () => A.bgGrove },
+  summer: { bg: () => A.bgSummer, tiles: () => A.tilesSummer || A.tiles, horizon: 352, water: true, ambient: 'sparkles',
+    sky: ['#6fe2f7', '#b8f2f7'], waterfall: { x0: 442, x1: 493, y0: 82, y1: 293 }, grove: () => A.bgGroveSummer },
   autumn: { bg: () => A.bgAutumn, tiles: () => A.tilesAutumn || A.tiles, horizon: AUTUMN_HORIZON, water: true, ambient: 'leaves',
     sky: ['#f7b267', '#ffe0a8'], wind: true, sunrays: true },
   winter: { bg: () => A.bgWinter, tiles: () => A.tilesWinter || A.tiles, horizon: WINTER_HORIZON, water: true, ambient: 'snow',
@@ -1234,8 +1240,8 @@ function drawBackground(cx, groundY, season = 'spring') {
       if (cfg.waterfall) drawWaterfall(cfg.waterfall, xr, y0, s, wr, mirror);
     }
   }
-  if (cfg.grove && ok(A.bgGrove)) { // primavera HD: bosquecillos más cercanos, con más paralaje
-    const im = A.bgGrove, sc = 0.66, w = im.naturalWidth * sc, h = im.naturalHeight * sc, span = w + 260;
+  if (cfg.grove && ok(cfg.grove())) { // mundos HD: bosquecillos más cercanos, con más paralaje
+    const im = cfg.grove(), sc = 0.66, w = im.naturalWidth * sc, h = im.naturalHeight * sc, span = w + 260;
     const px = cx * 0.45;
     ctx.imageSmoothingEnabled = true;
     for (let x = -(px % span) - span; x < VW + span; x += span) ctx.drawImage(im, Math.round(x), Math.round(groundY - h + 14), Math.ceil(w), Math.ceil(h));
@@ -1575,8 +1581,8 @@ function drawEnemy(e, cx, cy) {
     const fly = anim(A.batSet, 'fly'); // aleteo animado; el sprite HD mira a la derecha
     if (fly && drawFrame(frameAt(fly, e.animT), fx, fy, e.vx < 0, 1, sy, alpha)) return;
   } else if (e.type === 'bee') {
-    const buzz = e.alive ? Math.sin(e.animT * 40) * 1 : 0; // zumbido
-    if (drawFrame(A.bee, fx, fy + buzz, e.vx > 0, 1, sy, alpha)) return;
+    const fly = anim(A.beeSet, 'fly'); // aleteo animado; el sprite HD mira a la derecha
+    if (fly && drawFrame(frameAt(fly, e.animT), fx, fy, e.vx < 0, 1, sy, alpha)) return;
   } else if (e.type === 'squirrel') {
     e.throwAnim = Math.max(0, (e.throwAnim || 0) - 1 / 60);
     const sq = e.throwAnim > 0 ? 0.9 : 1 + Math.sin(e.animT * 3) * 0.02;
@@ -1585,8 +1591,8 @@ function drawEnemy(e, cx, cy) {
     const bob = e.alive ? Math.abs(Math.sin(e.animT * (e.charge > 0.5 ? 18 : 8))) * 2 : 0;
     if (drawFrame(A.boar, fx, fy - bob, e.vx > 0, 1, sy, alpha)) return;
   } else if (e.type === 'crab') {
-    const bob = e.alive ? Math.abs(Math.sin(e.animT * 16)) * 2 : 0; // patitas rápidas
-    if (drawFrame(A.crab, fx, fy - bob, false, 1, sy, alpha)) return;
+    const walk = anim(A.crabSet, 'walk'); // camina de lado (animado)
+    if (walk && drawFrame(frameAt(walk, e.animT), fx, fy, false, 1, sy, alpha)) return;
   }
   ctx.globalAlpha = alpha;
   ctx.fillStyle = { dog: '#8b5a2b', bat: '#7b3fa0', bee: '#f2c641', crab: '#d64933', squirrel: '#c0582b', boar: '#6b4a2f' }[e.type] || '#777';
@@ -1602,8 +1608,8 @@ function drawMushroom(mu, cx, cy) {
   ctx.fillStyle = '#e53950'; ctx.beginPath(); ctx.ellipse(x, y - 12 * sy, 16 * sx, 10 * sy, 0, Math.PI, 0); ctx.fill();
 }
 function drawUrchin(u, cx, cy) {
-  const x = u.x + u.w / 2 - cx, y = u.y + u.h - cy + 2, pulse = 1 + Math.sin(u.t * 4) * 0.04;
-  if (drawFrame(A.urchin, x, y, false, pulse, pulse)) return;
+  const x = u.x + u.w / 2 - cx, y = u.y + u.h - cy + 4, pulse = anim(A.urchinSet, 'pulse');
+  if (pulse && drawFrame(frameAt(pulse, u.t), x, y, false)) return; // las púas se erizan (animado)
   ctx.fillStyle = '#7b3fa0'; ctx.beginPath(); ctx.arc(x, y - 12, 12, 0, Math.PI * 2); ctx.fill();
 }
 function drawGeyser(g, cx, cy) {
@@ -1626,7 +1632,8 @@ function drawGeyser(g, cx, cy) {
 function drawMover(m, cx, cy) {
   if (m.leaf) return drawLeafRaft(m, cx, cy);
   if (m.thin) return drawThinIce(m, cx, cy);
-  const x = m.x + m.w / 2 - cx, y = m.y - cy + 20 + Math.sin(m.t * 3) * 1; // flota un poco
+  const hd = A.log && A.log.drawScale ? A.log.naturalHeight * A.log.drawScale - 6 : 20; // el tronco HD es más alto
+  const x = m.x + m.w / 2 - cx, y = m.y - cy + hd + Math.sin(m.t * 3) * 1; // flota un poco
   if (drawFrame(A.log, x, y, false)) return;
   ctx.fillStyle = '#8a5a2b'; ctx.fillRect(Math.round(m.x - cx), Math.round(m.y - cy), m.w, m.h);
   ctx.fillStyle = '#c98a45'; ctx.fillRect(Math.round(m.x - cx), Math.round(m.y - cy), m.w, 3);
@@ -1682,7 +1689,8 @@ function drawKitten(cx, cy) {
   } else if (LV.world.messenger === 'hedgehog') {
     if (!drawFrame(A.hedgehog, fx, fy, false)) { ctx.fillStyle = '#8a6a4a'; ctx.fillRect(Math.round(fx - 14), Math.round(fy - 18), 28, 18); }
   } else if (LV.world.messenger === 'turtle') {
-    if (!drawFrame(A.turtle, fx, fy + Math.abs(Math.sin(k.animT * 2)) * -1, false)) { ctx.fillStyle = '#4caf50'; ctx.fillRect(Math.round(fx - 16), Math.round(fy - 20), 32, 20); }
+    const wave = anim(A.turtleSet, 'wave');
+    if (!(wave && drawFrame(frameAt(wave, k.animT), fx, fy + 3, false))) { ctx.fillStyle = '#4caf50'; ctx.fillRect(Math.round(fx - 16), Math.round(fy - 20), 32, 20); }
   } else if (!(sit && drawFrame(frameAt(sit, k.animT, 5), fx, fy, true))) {
     ctx.fillStyle = '#f2a65a'; ctx.fillRect(Math.round(fx - 12), Math.round(fy - 22), 24, 22);
   }

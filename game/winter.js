@@ -33,7 +33,7 @@ function buildWinter(a) {
   // muñecos de nieve: quietos, lanzan bolas de nieve en arco
   for (const s of a.snowmen) a.enemies.push({ type: 'snowman', x: s.c * TS + 1, y: (s.r + 1) * TS - 40, w: 30, h: 40, vx: 0, vy: 0,
     alive: true, deadT: 0, animT: Math.random() * 3, throwT: 1.2 + Math.random(), facing: -1 });
-  a.decor = a.isRoom ? [] : LV.world.season === 'winter' ? placeDecor(a) : LV.world.season === 'spring' ? placeDecor(a, SPRING_KINDS) : [];
+  a.decor = a.isRoom ? [] : LV.world.season === 'winter' ? placeDecor(a) : LV.world.season === 'spring' ? placeDecor(a, SPRING_KINDS) : LV.world.season === 'summer' ? placeDecor(a, SUMMER_KINDS) : [];
 }
 const makeIcicle = (x, y, arenaOne) => ({ x, y0: y, y, st: 'hang', t: 0, vy: 0, arena: arenaOne, grow: 1 });
 
@@ -225,7 +225,9 @@ function seeded(str) {
 }
 // Primavera HD: flores, arbustos y detalles (los nombres de los sprites spring_*)
 const SPRING_KINDS = ['tulips', 'daffodils', 'bush', 'lupine', 'daisies', 'mushroom', 'rock', 'butterfly', 'fence', 'sapling',
-  'clover', 'sunflower', 'grass', 'stump', 'sign', 'birdhouse', 'tulips', 'daisies', 'grass', 'bush'];
+  'clover', 'sunflower', 'grass', 'stump', 'sign', 'birdhouse', 'tulips', 'daisies', 'grass', 'bush'].map(n => 'spring_' + n);
+const SUMMER_KINDS = ['palm', 'scallop', 'starfish', 'coconuts', 'hibiscus', 'umbrella', 'sandcastle', 'conch', 'fern', 'driftwood',
+  'paradise', 'tidepool', 'bucket', 'torch', 'aloe', 'lifebuoy', 'palm', 'hibiscus', 'fern', 'starfish'].map(n => 'summer_' + n);
 function placeDecor(a, springKinds) {
   const rnd = seeded(LV.id + 'decor'), out = [];
   const busy = new Set();
@@ -296,7 +298,7 @@ function drawDecor(cx, cy, front) {
   for (const d of AR.decor) {
     const x = d.x - cx, y = d.y - cy + 3;
     if (x < -80 || x > VW + 80) continue;
-    if (d.kind === 'spring') { drawFrame(A.spring[d.name], x, y, d.flip); continue; }
+    if (d.kind === 'spring') { drawFrame(A.props[d.name], x, y, d.flip); continue; } // decoración HD (primavera y verano)
     if (d.kind === 'lamp') {
       if (d.garlandFrom !== undefined) drawGarland(d.garlandFrom, d.x, d.y - 66, cx, cy);
       const im = A.lamp, sc = 0.8;

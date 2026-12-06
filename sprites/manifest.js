@@ -378,6 +378,74 @@ window.SPRITES = {
    }
   }
  },
+ "crab": {
+  "anims": {
+   "walk": {
+    "fps": 12,
+    "frames": [
+     "crab/walk/0.png",
+     "crab/walk/1.png",
+     "crab/walk/2.png",
+     "crab/walk/3.png",
+     "crab/walk/4.png",
+     "crab/walk/5.png"
+    ]
+   }
+  }
+ },
+ "bee": {
+  "anims": {
+   "fly": {
+    "fps": 16,
+    "frames": [
+     "bee/fly/0.png",
+     "bee/fly/1.png",
+     "bee/fly/2.png",
+     "bee/fly/3.png",
+     "bee/fly/4.png",
+     "bee/fly/5.png",
+     "bee/fly/6.png",
+     "bee/fly/7.png"
+    ]
+   }
+  }
+ },
+ "urchin": {
+  "anims": {
+   "pulse": {
+    "fps": 6,
+    "frames": [
+     "urchin/pulse/0.png",
+     "urchin/pulse/1.png",
+     "urchin/pulse/2.png",
+     "urchin/pulse/3.png",
+     "urchin/pulse/4.png",
+     "urchin/pulse/5.png",
+     "urchin/pulse/6.png",
+     "urchin/pulse/7.png",
+     "urchin/pulse/8.png"
+    ]
+   }
+  }
+ },
+ "turtle": {
+  "anims": {
+   "wave": {
+    "fps": 6,
+    "frames": [
+     "turtle/wave/0.png",
+     "turtle/wave/1.png",
+     "turtle/wave/2.png",
+     "turtle/wave/3.png",
+     "turtle/wave/4.png",
+     "turtle/wave/5.png",
+     "turtle/wave/6.png",
+     "turtle/wave/7.png",
+     "turtle/wave/8.png"
+    ]
+   }
+  }
+ },
  "mother_thin": [
   "mother_thin/mother_thin_0.png",
   "mother_thin/mother_thin_1.png",
@@ -390,10 +458,6 @@ window.SPRITES = {
  "tree_door": "tree_door/tree_door.png",
  "life_icon": "life_icon/life_icon.png",
  "bg_summer": "bg_summer/bg_summer.png",
- "crab": "crab/crab.png",
- "bee": "bee/bee.png",
- "urchin": "urchin/urchin.png",
- "turtle": "turtle/turtle.png",
  "mushroom": "mushroom/mushroom.png",
  "log": "log/log.png",
  "bg_autumn": "bg_autumn/bg_autumn.png",
@@ -3934,6 +3998,23 @@ window.SPRITES = {
  "spring_stump": "spring_stump/spring_stump.png",
  "spring_sign": "spring_sign/spring_sign.png",
  "spring_birdhouse": "spring_birdhouse/spring_birdhouse.png",
+ "bg_grove_summer": "bg_grove_summer/bg_grove_summer.png",
+ "summer_palm": "summer_palm/summer_palm.png",
+ "summer_scallop": "summer_scallop/summer_scallop.png",
+ "summer_starfish": "summer_starfish/summer_starfish.png",
+ "summer_coconuts": "summer_coconuts/summer_coconuts.png",
+ "summer_hibiscus": "summer_hibiscus/summer_hibiscus.png",
+ "summer_umbrella": "summer_umbrella/summer_umbrella.png",
+ "summer_sandcastle": "summer_sandcastle/summer_sandcastle.png",
+ "summer_conch": "summer_conch/summer_conch.png",
+ "summer_fern": "summer_fern/summer_fern.png",
+ "summer_driftwood": "summer_driftwood/summer_driftwood.png",
+ "summer_paradise": "summer_paradise/summer_paradise.png",
+ "summer_tidepool": "summer_tidepool/summer_tidepool.png",
+ "summer_bucket": "summer_bucket/summer_bucket.png",
+ "summer_torch": "summer_torch/summer_torch.png",
+ "summer_aloe": "summer_aloe/summer_aloe.png",
+ "summer_lifebuoy": "summer_lifebuoy/summer_lifebuoy.png",
  "interior_window": "interior_window/interior_window.png",
  "interior_window_box": [
   160,
@@ -4032,4 +4113,4 @@ window.SPRITES = {
   "wang_7": "tiles_winter/wang_7.png"
  }
 };
-window.SPRITES_VERSION = '20261206030204';
+window.SPRITES_VERSION = '20261206031340';
